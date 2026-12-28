@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEISHA VERNELL | Software Engineer</title>
+    <link rel="icon" href="brand/mv-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="main.css">
+
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-links" id="navLinks">
+            <a href="connect.html" class="nav-link" role="link" tabindex="0">Connect with Mei</a>
+            <a href="gallery-firestore.html" class="nav-link" role="link" tabindex="0">The Lookbook</a>
+        </div>
+
+        <a href="index.html" class="nav-home" aria-label="Home"><img src="brand/mv-logo.png" alt="Meisha Vernell, home" class="mv-logo"></a>
+
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ===== INTRO: autoplays muted, fades straight into the site ===== -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-poster" id="introPoster"></div>
+
+        <div class="intro-content" id="introContent">
+            <img class="intro-logo-img" src="brand/meisha-logo-gold.png" alt="MeishaVernell">
+            <button class="enter-btn" id="enterBtn" type="button">Welcome</button>
+            <p class="intro-hint">Explore my world</p>
+        </div>
+
+        <div class="intro-video-container" id="introVideoContainer">
+            <video class="intro-video" id="introVideo" playsinline preload="auto"></video>
+            <button class="skip-btn" id="skipBtn" type="button">SKIP</button>
+        </div>
+
+        <!-- Splash after the video: logo on black, then the landing page -->
+        <div class="reveal-photo splash" id="revealPhoto" aria-hidden="true">
+            <img class="rp-logo" src="brand/meisha-logo-gold.png" alt="">
+        </div>
+    </div>
+
+    <!-- ===== HOME ===== -->
+    <main class="home" id="home">
+      <div class="h-stage" id="stage">
+        <div class="h-track" id="track">
+
+            <section class="panel hero-p" id="heroPanel">
+                <div class="slides" id="slides"></div>
+                <h2 class="hero-name"><img src="brand/meisha-logo-gold.png" alt="MeishaVernell"></h2>
+                <p class="hero-line">Grateful for the journey. <em>Building what comes next.</em></p>
+                <span class="scroll-cue">SCROLL</span>
+            </section>
+
+            <!-- Chapters (title card + photos) are built here by script from the CHAPTERS list in the settings -->
+            <span id="galleryAnchor" style="display:none"></span>
+
+            <!-- FINALE: a video + a photo, with the footer along the bottom (swap in Cloudinary: mv-feature-video / mv-feature-photo) -->
+            <section class="panel finale" id="finale">
+                <div class="fin-media">
+                    <div class="fin-video" id="finVideoBox">
+                        <video id="finVideo" muted loop playsinline preload="metadata" aria-label="Featured video"></video>
+                        <button type="button" class="fin-sound" id="finSound" aria-label="Toggle sound">SOUND</button>
+                    </div>
+                </div>
+                <footer class="footer site-footer">
+        <nav class="footer-nav" aria-label="Footer">
+            <button type="button" id="openModalBtn" class="foot-join">Join</button><a href="connect.html">Contact</a><a href="privacy-policy.html">Privacy</a>
+        </nav>
+        <div class="footer-social">
+            <a href="https://instagram.com/meisha_vernell" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://www.facebook.com/meishavernell" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://www.tiktok.com/@meisha.vernell" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+        </div>
+        <p class="footer-legal">© <span id="yr" data-yr></span> MEISHA VERNELL<span>·</span>S&amp;J CAPITAL GROUP</p>
+    </footer>
+            </section>
+
+
+        </div>
+      </div>
+    </main>
+    <div class="h-progress"><i id="bar"></i></div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="closeModalBtn">✕</button>
+            
+            <h2 class="modal-title">Be a part of my village</h2>
+            <p class="modal-subtitle">Join the village for first looks at new apps and games, invites to events, and behind-the-scenes updates.</p>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✓</div>
+                <h3 class="success-title">Check Your Email!</h3>
+                <p class="success-text">We sent a sign-in link to your inbox.<br>Click it to finish joining and land in your member portal.</p>
+                <button class="success-close-btn" id="successCloseBtn">CONTINUE</button>
+            </div>
+
+            <!-- ============================================
+                 Signup creates a Firebase Auth account via a
+                 passwordless "magic link" - see the script at the
+                 bottom of this file (signupForm submit handler).
+                 Firebase emails the sign-in link automatically;
+                 clicking it lands the user on portal.html signed in.
+                 ============================================ -->
+            <form class="signup-form" id="signupForm" name="village-signup">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="first-name" id="signupFirstName" class="form-input" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="last-name" id="signupLastName" class="form-input" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" id="signupEmail" class="form-input" placeholder="your@email.com" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="signupSubmitBtn">JOIN & GET MY LINK</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script>
+    /* =====================================================
+       SETTINGS - edit these, nothing else needs touching
+       ===================================================== */
+    const CLOUD = 'didqb05ko';          // Cloudinary cloud name
+    const GALLERY_TAG = 'mv-gallery';   // tag photos with this -> they appear on the site
+    const INTRO_TAG = 'mv-intro';       // tag ONE video with this -> it becomes the intro
+    // Used if the Cloudinary tags are empty/unreachable:
+    const INTRO_FALLBACK = 'https://res.cloudinary.com/dpsvb4jqh/video/upload/v1749570275/copy_55A8D8B1-9892-44DE-9D6B-93C9A90535BD_sww67g.mov';
+    const LOCAL_PHOTOS = ['photos/p1.jpg','photos/p4.jpg','photos/p5.jpg','photos/p2.jpg','photos/p6.jpg'];
+    const MAX_CLOUD_PHOTOS = 200;   /* show everything you tag, up to Cloudinary's 100-per-tag list limit */
+    /* CHAPTERS = the sideways gallery. You manage these in admin-dashboard.html > Home Chapters (this list is only the starting version). Each chapter is a black title card followed by its photos.
+       title/note: the words on the card.  photos: local pictures (slot = a Cloudinary public id that replaces it).
+       tag: anything you tag with this in Cloudinary is added to the end of that chapter.
+       Add, remove or reorder chapters freely. */
+    let CHAPTERS = [
+        { id: 'ch1', title: 'IDEAS BECOME\nEXPERIENCES', note: 'THE BUILD', tag: 'mv-ch-1',
+          photos: [{ src: 'photos/p2.jpg', slot: 'mv-home-1' }, { src: 'photos/p4.jpg', slot: 'mv-home-2' }] },
+        { id: 'ch2', title: 'NEXORA', note: 'A NARRATIVE GAME · IN DEVELOPMENT', tag: 'mv-ch-2',
+          photos: [{ src: 'photos/nexora.jpg', href: 'studio.html#games', cap: 'NEXORA · In development' }] },
+        { id: 'ch3', title: 'THE VILLAGE', note: 'LOVE · HEALING · COMMUNITY', tag: 'mv-ch-3',
+          photos: [{ src: 'photos/p1.jpg', slot: 'mv-home-3' }, { src: 'photos/p5.jpg', slot: 'mv-home-4' }] },
+        { id: 'archive', title: 'THE ARCHIVE', note: 'MORE MOMENTS', tag: GALLERY_TAG, photos: [] }
+    ];
+    /* Quote breaks: one quote shown after each chapter's photos. Keyed by chapter id (ch1, ch2, ch3, archive). */
+    const CHAPTER_QUOTES = {
+        ch1:     { text: 'Strength is showing up tired, and showing up anyway.', by: '' },
+        ch2:     { text: 'Ready is a feeling. Start anyway.', by: '' },
+        ch3:     { text: 'Weeping may endure for a night, but joy cometh in the morning.', by: 'Psalm 30:5' },
+        archive: { text: 'I came through the storms with my faith intact. What’s next is good.', by: '' }
+    };
+    /* ===================================================== */
+
+    const $ = id => document.getElementById(id);
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const mqDesktop = window.matchMedia('(min-width:901px) and (hover:hover)');
+
+    async function cloudList(type, tag) {
+        const r = await fetch(`https://res.cloudinary.com/${CLOUD}/${type}/list/${tag}.json?_=${Date.now()}`);
+        if (!r.ok) throw new Error('list ' + r.status);
+        return (await r.json()).resources || [];
+    }
+
+    /* ---------- Hero slideshow ---------- */
+    let heroPhotos = LOCAL_PHOTOS.slice();
+    let slideTimer, slideIdx = 0;
+    function buildSlides() {
+        const box = $('slides'); box.innerHTML = '';
+        heroPhotos.forEach((u, i) => {
+            const d = document.createElement('div');
+            d.className = 'slide' + (i === 0 ? ' on' : '');
+            d.style.backgroundImage = `url("${u}")`;
+            box.appendChild(d);
+        });
+        slideIdx = 0; clearInterval(slideTimer);
+    }
+    function startSlides() {
+        const box = $('slides');
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => {
+            const s = box.children; if (s.length < 2) return;
+            s[slideIdx].classList.remove('on');
+            slideIdx = (slideIdx + 1) % s.length;
+            s[slideIdx].classList.add('on');
+        }, 6000);
+    }
+    buildSlides();
+
+    /* ---------- Chapters: title card + photos ---------- */
+    const chapterEnds = [];
+    function photoPanel(p, before) {
+        const el = document.createElement(p.href ? 'a' : 'section');
+        el.className = 'panel photo reveal';
+        if (p.href) { el.href = p.href; }
+        const im = new Image(); im.alt = 'Meisha Vernell'; im.src = p.src; if (p.slot) im.dataset.slot = p.slot;
+        im.addEventListener('load', measure); el.appendChild(im);
+        if (p.cap) { const c = document.createElement('span'); c.className = 'cap'; c.textContent = p.cap; el.appendChild(c); }
+        before.parentNode.insertBefore(el, before); watch(el);
+    }
+    function buildChapters() {
+        const anchor = $('galleryAnchor');
+        CHAPTERS.forEach(ch => {
+            const card = document.createElement('section');
+            card.className = 'panel title-card reveal';
+            card.innerHTML = '<img class="tc-star l" src="brand/mv-logo.png" alt=""><div class="tc-text"><h2></h2><p></p></div><img class="tc-star r" src="brand/mv-logo.png" alt="">';
+            card.querySelector('h2').textContent = String(ch.title || '').replace(/<br\s*\/?>/gi, '\n');
+            card.querySelector('p').textContent = ch.note || '';
+            anchor.parentNode.insertBefore(card, anchor); watch(card);
+            ch.photos.forEach(p => photoPanel(p, anchor));
+            const end = document.createElement('span'); end.style.display = 'none';
+            anchor.parentNode.insertBefore(end, anchor); chapterEnds.push(end);
+            const q = CHAPTER_QUOTES[ch.id];
+            if (q) {
+                const qp = document.createElement('section');
+                qp.className = 'panel quote-panel reveal';
+                const bq = document.createElement('blockquote'); bq.textContent = q.text; qp.appendChild(bq);
+                if (q.by) { const c = document.createElement('cite'); c.textContent = q.by; qp.appendChild(c); }
+                anchor.parentNode.insertBefore(qp, anchor); watch(qp);
+            }
+        });
+    }
+    function videoPanel(id, before) {
+        const el = document.createElement('section'); el.className = 'panel photo reveal vid';
+        const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+        v.poster = `https://res.cloudinary.com/${CLOUD}/video/upload/c_limit,w_1200,so_0/${id}.jpg`;
+        v.src = `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,w_1280/${id}.mp4`;
+        v.addEventListener('loadedmetadata', measure); v.addEventListener('error', () => { el.remove(); measure(); });
+        const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'fin-sound'; snd.textContent = 'SOUND';
+        snd.addEventListener('click', () => { v.muted = !v.muted; snd.textContent = v.muted ? 'SOUND' : 'MUTE'; if (!v.muted) v.play().catch(() => {}); });
+        el.append(v, snd); before.parentNode.insertBefore(el, before); watch(el);
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 }).observe(el);
+    }
+    async function hiddenSet() {
+        try { const s = await firebase.firestore().collection('hiddenMedia').get(); const h = new Set(); s.forEach(d => h.add(d.id)); return h; } catch (e) { return new Set(); }
+    }
+    async function loadGallery() {
+        const hidden = await hiddenSet();
+        for (let i = 0; i < CHAPTERS.length; i++) {
+            const ch = CHAPTERS[i]; if (!ch.tag) continue;
+            const found = [];
+            for (const type of ['image', 'video']) {
+                try { (await cloudList(type, ch.tag)).forEach(r => found.push({ type, r })); } catch (e) { /* none, or list not allowed */ }
+            }
+            found.sort((a, b) => String(b.r.created_at || '').localeCompare(String(a.r.created_at || '')));  // newest first
+            found.filter(x => !hidden.has(x.r.public_id.replace(/\//g, '_'))).slice(0, MAX_CLOUD_PHOTOS).forEach(x => {
+                if (x.type === 'video') videoPanel(x.r.public_id, chapterEnds[i]);
+                else photoPanel({ src: `https://res.cloudinary.com/${CLOUD}/image/upload/c_limit,w_1800,q_auto,f_auto/${x.r.public_id}.${x.r.format}` }, chapterEnds[i]);
+            });
+        }
+        measure();
+    }
+
+    /* ---------- Intro: ENTER SITE -> video plays with sound -> fades into the site ---------- */
+    const intro = $('introScreen'), vid = $('introVideo'), enterBtn = $('enterBtn');
+    const introContent = $('introContent'), introPoster = $('introPoster'), vcont = $('introVideoContainer');
+    introPoster.style.backgroundImage = 'url("photos/p1.jpg")';
+    document.body.classList.add('intro-lock');
+    $('nav').classList.add('hidden');
+    let introDone = false, entered = false;
+    // Step 2: logo splash on black, then the landing page fades in
+    let revealShown = false;
+    function showPhotoReveal() {
+        if (revealShown || introDone) return; revealShown = true;
+        vid.pause();
+        vcont.style.display = 'none';
+        $('revealPhoto').classList.add('on');
+        setTimeout(endIntro, 2800);
+    }
+
+    function endIntro() {
+        if (introDone) return; introDone = true;
+        intro.classList.add('fade-out');                 // smooth fade, no spinner
+        $('nav').classList.remove('hidden');
+        document.body.classList.remove('intro-lock');
+        measure();
+        setTimeout(startSlides, 3000);
+        setTimeout(() => { intro.style.display = 'none'; vid.pause(); vid.removeAttribute('src'); vid.load(); }, 1200);
+    }
+
+    // get the video ready in the background so it starts the moment she clicks Enter
+    let videoReady = false;
+    (async function prepareIntro() {
+        let src = INTRO_FALLBACK;
+        try {
+            const v = (await cloudList('video', INTRO_TAG))[0];
+            if (v) {
+                src = `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto/${v.public_id}.${v.format}`;
+                introPoster.style.backgroundImage = `url("https://res.cloudinary.com/${CLOUD}/video/upload/c_fill,g_auto,w_1920,h_1080,q_auto,f_auto,so_0/${v.public_id}.jpg"), url("photos/p1.jpg")`;
+            }
+        } catch (e) { /* use fallback */ }
+        vid.src = src; vid.load(); videoReady = true;
+    })();
+
+    enterBtn.addEventListener('click', () => {
+        if (entered) return; entered = true;
+        if (!videoReady || !vid.src) return showPhotoReveal();
+        introContent.style.display = 'none';
+        introPoster.style.display = 'none';
+        vcont.classList.add('playing');
+        vid.muted = false;                                // she clicked, so sound is allowed
+        const p = vid.play();
+        if (p && p.catch) p.catch(() => showPhotoReveal());
+        setTimeout(() => { if (vid.paused || vid.currentTime === 0) showPhotoReveal(); }, 6000);  // never get stuck
+    });
+    vid.addEventListener('ended', showPhotoReveal);
+    vid.addEventListener('error', () => { if (entered) showPhotoReveal(); });
+    $('skipBtn').addEventListener('click', showPhotoReveal);
+    document.addEventListener('keydown', e => {
+        if (introDone) return;
+        if (e.key === 'Escape') endIntro();
+        else if ((e.key === 'Enter' || e.key === ' ') && !entered) { e.preventDefault(); enterBtn.click(); }
+    });
+
+    /* ---------- Desktop: scroll wheel -> sideways ---------- */
+    const stage = $('stage'), track = $('track'), home = $('home'), bar = $('bar');
+    let cur = 0, tgt = 0, max = 0, raf = null;
+    function measure() {
+        if (mqDesktop.matches) {
+            max = Math.max(0, track.scrollWidth - innerWidth);
+            home.style.height = (max + innerHeight) + 'px';
+            tick();
+        } else {
+            home.style.height = ''; track.style.transform = ''; max = 0;
+        }
+    }
+    function tick() {
+        if (!mqDesktop.matches) return;
+        tgt = Math.min(scrollY, max);
+        cur += (tgt - cur) * 0.12;
+        if (Math.abs(tgt - cur) < 0.3) cur = tgt;
+        track.style.transform = `translate3d(${-cur}px,0,0)`;
+        bar.style.width = (max ? cur / max * 100 : 0) + '%';
+        $('nav').classList.toggle('scrolled', cur > 40);
+        raf = (cur !== tgt) ? requestAnimationFrame(tick) : null;
+    }
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    addEventListener('resize', measure);
+    mqDesktop.addEventListener ? mqDesktop.addEventListener('change', measure) : mqDesktop.addListener(measure);
+    document.querySelectorAll('.panel img').forEach(im => im.addEventListener('load', measure));
+    addEventListener('load', measure);
+    measure();
+
+    /* ---------- Mobile: reveal as you scroll ---------- */
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 }) : null;
+    function watch(el) { io ? io.observe(el) : el.classList.add('in'); }
+    document.querySelectorAll('.reveal').forEach(watch);
+    async function initChapters() {
+        try {
+            const d = await Promise.race([firebase.firestore().collection('siteConfig').doc('chapters').get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]);
+            if (d && d.exists && d.data().items && d.data().items.length) {
+                const base = {}; CHAPTERS.forEach(c => { base[c.tag] = c.photos; });
+                CHAPTERS = d.data().items.map(c => ({ id: c.id, title: c.title, note: c.note, tag: c.tag, photos: base[c.tag] || [] }));
+            }
+        } catch (e) { /* keep the built-in chapters */ }
+        buildChapters();
+        applySlots();
+        loadGallery();
+    }
+
+    /* ---------- Photos you can swap in Cloudinary (admin dashboard > Site Photos > "Home photo 1-4") ---------- */
+    function applySlots() {
+        document.querySelectorAll('img[data-slot]').forEach(im => {
+            const test = new Image();
+            test.onload = () => { im.src = test.src; };           // only replaces the local photo if the Cloudinary one exists
+            test.src = `https://res.cloudinary.com/${CLOUD}/image/upload/c_limit,w_1800,q_auto,f_auto/${im.dataset.slot}`;
+        });
+    }
+
+    /* ---------- Finale video (Cloudinary public id: mv-feature-video) ---------- */
+    (function () {
+        const fv = $('finVideo'), box = $('finVideoBox'), fin = $('finale');
+        fv.addEventListener('error', () => { box.style.display = 'none'; fin.classList.add('no-video'); measure(); }, true);
+        fv.src = `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,w_1280/mv-feature-video.mp4`;
+        fv.poster = `https://res.cloudinary.com/${CLOUD}/video/upload/c_fill,g_auto,w_1280,h_1600,so_0/mv-feature-video.jpg`;
+        const play = () => fv.play().catch(() => {});
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : fv.pause()), { threshold: .3 }).observe(fin);
+        $('finSound').addEventListener('click', e => { fv.muted = !fv.muted; e.target.textContent = fv.muted ? 'SOUND' : 'MUTE'; if (!fv.muted) play(); });
+    })();
+
+    initChapters();
+
+    /* ---------- Village signup modal (Firebase magic link) ---------- */
+    const modalOverlay = $('modalOverlay'), signupForm = $('signupForm'), successMessage = $('successMessage');
+    const openModal = () => modalOverlay.classList.add('active');
+    const closeModal = () => modalOverlay.classList.remove('active');
+    $('openModalBtn').addEventListener('click', openModal);
+    if (/[?&]join=1/.test(location.search)) { const t = setInterval(() => { if (introDone) { clearInterval(t); setTimeout(openModal, 600); } }, 200); endIntro(); }
+    $('closeModalBtn').addEventListener('click', closeModal);
+    $('successCloseBtn').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal(); });
+    signupForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const firstName = $('signupFirstName').value.trim();
+        const lastName = $('signupLastName').value.trim();
+        const email = $('signupEmail').value.trim().toLowerCase();
+        const btn = $('signupSubmitBtn');
+        btn.textContent = 'SENDING...'; btn.disabled = true;
+        try {
+            await firebase.auth().sendSignInLinkToEmail(email, {
+                url: window.location.origin + window.location.pathname.replace(/index\.html$/, '') + 'portal.html',
+                handleCodeInApp: true
+            });
+            localStorage.setItem('mvPendingEmail', email);
+            localStorage.setItem('mvPendingName', `${firstName} ${lastName}`.trim());
+            signupForm.style.display = 'none';
+            successMessage.classList.add('show');
+        } catch (err) {
+            console.error('Error:', err);
+            alert('There was an error sending your sign-in link. Please try again.');
+            btn.textContent = 'JOIN & GET MY LINK'; btn.disabled = false;
+        }
+    });
+    </script>
+    <script src="main.js" defer></script>
+</body>
+</html>

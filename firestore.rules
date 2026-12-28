@@ -1,0 +1,187 @@
+rules_version = '2';
+
+// Firestore Security Rules for meishavernell-site
+// Paste this into: Firebase Console -> Firestore Database -> Rules
+//
+// >>> REPLACE THIS with the email you log into admin-dashboard.html with <<<
+// This is the ONLY account allowed to create/edit/delete gallery photos,
+// practice tests, flashcards, study notes, and live sessions. Everyone
+// else who signs in (portal members) can only read.
+//
+//   const ADMIN_EMAIL = "falkryneyas@gmail.com";
+//
+// Firestore rules can't use a JS-style constant, so the email is repeated
+// inline in isAdmin() below - just find/replace it there.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email == "falkryneyas@gmail.com";
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // ---------- Public site content (existing) ----------
+
+    match /gallery/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // LookBook album definitions (Mei, Lifestyle, Repository, Service,
+    // Milestones, plus any custom albums the admin adds). Public read so
+    // the LookBook page can build its album grid.
+    match /galleryCategories/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Named single-photo slots (about-creator, about-engineer,
+    // apps-praxis, apps-marc, apps-asvab, intro-video) - public site
+    // content, only admin can replace them.
+    match /siteMedia/{slotId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Homepage hero slideshow - ordered list, public content.
+    match /heroSlides/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Apps and games shown on the Apps / Games pages (added in the admin dashboard).
+    // Public can read only published ones; only admin can write.
+    match /apps/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Home page chapter list (titles, order). Public read, admin write.
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Portfolio photos/videos, optionally matched to a project.
+    match /portfolioMedia/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Cloudinary photos/videos the admin has "hidden" from the live site.
+    // Doc ID is the Cloudinary public_id (slashes replaced with
+    // underscores). Public read so every page's loader can filter hidden
+    // items out; only admin can hide/unhide.
+    match /hiddenMedia/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /contacts/{docId} {
+      // Public can submit/update their own signup by hitting the
+      // email-keyed doc ID. No read/list, so nobody can enumerate emails.
+      allow create, update: if request.resource.data.email is string
+                              && request.resource.data.email == docId;
+      allow read, delete: if isAdmin();
+    }
+
+    // ---------- Member portal ----------
+
+    match /members/{uid} {
+      // A member can read/write only their own profile - this now also
+      // covers phone number and the per-feature preference toggles saved
+      // from the Portal's Settings tab. Admin can read all.
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // ---------- Portal DMs ----------
+    // One thread doc per member (id = uid) holding inbox metadata for the
+    // admin's Messages tab, with the actual messages in a subcollection.
+    match /dmThreads/{uid} {
+      allow read, write: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+        // A member may only ever post as themselves; the admin can post
+        // as herself from the dashboard.
+        allow create: if isAdmin() ||
+          (isSignedIn() && request.auth.uid == uid && request.resource.data.sender == 'member');
+      }
+    }
+
+    // Internal marker docs so one-time admin content seeds (default ASVAB
+    // content, subject-focused content packs) never load twice.
+    match /_contentSeeds/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /practiceTests/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /flashcards/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /studyNotes/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /liveSessions/{docId} {
+      allow read: if isSignedIn();
+      // Admin can fully manage a session. A signed-in member may ONLY
+      // increment spotsTaken by exactly 1 (reserving a spot) - nothing else.
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() ||
+        (isSignedIn() &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['spotsTaken']) &&
+         request.resource.data.spotsTaken == resource.data.spotsTaken + 1);
+    }
+
+    // Doc ID convention: `${sessionId}_${uid}` so a member can only ever
+    // create/read their own reservation, with no query/read needed to
+    // check for duplicates.
+    match /sessionReservations/{docId} {
+      allow create: if isSignedIn()
+                     && request.resource.data.uid == request.auth.uid
+                     && docId == request.resource.data.sessionId + '_' + request.auth.uid;
+      allow read: if isAdmin() ||
+        (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Public "request a live session" form on the ASVAB page. Anyone can
+    // submit a request (name/email/branch/subjects needed); no public read,
+    // so requests can't be listed or scraped - only the admin reviews them
+    // in the dashboard.
+    match /sessionRequests/{docId} {
+      allow create: if request.resource.data.email is string
+                     && request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Once the admin approves a session request, a doc is created here
+    // with its ID set to the person's (lowercased) email. A signed-in
+    // portal member can read ONLY their own approval doc, to unlock the
+    // Live Sessions calendar - they can never write to it themselves.
+    match /approvedForSessions/{docId} {
+      allow read: if isAdmin() ||
+        (isSignedIn() && request.auth.token.email == docId);
+      allow write: if isAdmin();
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,1185 @@
+/* ============================================
+   PORTAL.CSS - Member Portal
+   ============================================ */
+
+/* ---------- Space background (same treatment as the ASVAB page,
+   since this portal is the ASVAB member area) ---------- */
+body {
+    background-color: #030309;
+    background-image:
+        radial-gradient(ellipse 900px 600px at 15% 8%, rgba(201, 169, 98, 0.10), transparent 60%),
+        radial-gradient(ellipse 800px 700px at 85% 30%, rgba(70, 100, 160, 0.14), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 50% 90%, rgba(201, 169, 98, 0.06), transparent 65%),
+        linear-gradient(180deg, #030309 0%, #05050d 45%, #030309 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 90px 80px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 160px 150px, rgba(201,169,98,0.8), transparent),
+        radial-gradient(1px 1px at 230px 40px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 300px 200px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 50px 220px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 340px 60px, rgba(255,255,255,0.7), transparent);
+    background-repeat: repeat;
+    background-size: 380px 380px;
+    animation: twinkle 6s ease-in-out infinite alternate, drift-a 110s linear infinite alternate;
+}
+
+body::after {
+    background-image:
+        radial-gradient(1px 1px at 60px 60px, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 190px 120px, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 280px 260px, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 340px 180px, rgba(201,169,98,0.4), transparent),
+        radial-gradient(1px 1px at 110px 300px, rgba(255,255,255,0.3), transparent);
+    background-repeat: repeat;
+    background-size: 420px 420px;
+    animation: twinkle 8s ease-in-out infinite alternate-reverse, drift-b 150s linear infinite alternate;
+}
+
+@keyframes twinkle {
+    0%   { opacity: 0.5; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+@keyframes drift-a {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-70px, -50px); }
+}
+@keyframes drift-b {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(50px, 70px); }
+}
+
+.nav, .noise, .portal-hero, .portal-login-wrap, .portal-dashboard, .footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Village background layer ----------
+   Hidden by default (military/starfield theme). Meisha uploads a photo
+   or video from the admin dashboard's Site Photos tab, and it shows here
+   full-bleed with a dark gradient over it for text legibility, whenever
+   a non-military portal section is active. */
+.village-bg-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.village-bg-layer img,
+.village-bg-layer video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.village-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(3,3,9,0.55) 0%, rgba(3,3,9,0.8) 100%);
+}
+
+body.theme-village .village-bg-layer {
+    display: block;
+}
+
+body.theme-village::before,
+body.theme-village::after {
+    display: none;
+}
+
+body.theme-village {
+    background-image: none;
+    background-color: #030309;
+}
+
+/* Radar-style sweep line across the hero */
+.portal-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 160px 24px 60px;
+    text-align: center;
+}
+
+.portal-hero::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 98, 0.7), transparent);
+    box-shadow: 0 0 14px 1px rgba(201, 169, 98, 0.5);
+    animation: scan-sweep 7s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes scan-sweep {
+    0%   { top: 0%; opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Faint dashed orbit rings in the hero corners */
+.orbit-ring {
+    position: absolute;
+    border: 1px dashed rgba(201, 169, 98, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+.orbit-ring-1 {
+    width: 380px;
+    height: 380px;
+    top: -90px;
+    right: -110px;
+    animation: spin-slow 70s linear infinite;
+}
+.orbit-ring-2 {
+    width: 240px;
+    height: 240px;
+    bottom: -60px;
+    left: -70px;
+    animation: spin-slow-rev 90s linear infinite;
+    border-color: rgba(120, 150, 210, 0.2);
+}
+.orbit-ring-1::after,
+.orbit-ring-2::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 2px rgba(201, 169, 98, 0.7);
+}
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+@keyframes spin-slow-rev {
+    from { transform: rotate(360deg); }
+    to   { transform: rotate(0deg); }
+}
+
+/* Blinking status eyebrow tag */
+.mission-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.28rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+.mission-eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 2px rgba(201, 169, 98, 0.7);
+    animation: pulse-dot 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+}
+@keyframes pulse-dot {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50%      { opacity: 1; transform: scale(1.2); }
+}
+
+/* Word-by-word reveal animation for headlines */
+.reveal-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(4px);
+    animation: word-reveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes word-reveal {
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.portal-hero p {
+    position: relative;
+    z-index: 1;
+    color: var(--light-gray);
+    font-size: 0.85rem;
+    letter-spacing: 0.05rem;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards;
+    animation-delay: 0.65s;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after,
+    .portal-hero::before,
+    .orbit-ring, .orbit-ring-1, .orbit-ring-2,
+    .reveal-word, .portal-hero p {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+}
+
+.portal-hero h1 {
+    position: relative;
+    z-index: 1;
+    font-family: var(--sans);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: 0.08em;
+    color: var(--white);
+}
+
+/* ---------- Login gate ---------- */
+
+.portal-login-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+}
+
+.portal-card {
+    position: relative;
+    background: var(--dark);
+    border: 1px solid var(--mid-gray);
+    border-radius: 4px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+/* HUD-style targeting-reticle corners, echoed across the portal's cards */
+.portal-card::before, .portal-card::after,
+.practice-card::before, .practice-card::after,
+.note-card::before, .note-card::after,
+.session-card::before, .session-card::after,
+.portal-calendar-card::before, .portal-calendar-card::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--gold);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 2;
+}
+.portal-card::before, .practice-card::before, .note-card::before,
+.session-card::before, .portal-calendar-card::before {
+    top: 8px;
+    left: 8px;
+    border-right: none;
+    border-bottom: none;
+}
+.portal-card::after, .practice-card::after, .note-card::after,
+.session-card::after, .portal-calendar-card::after {
+    bottom: 8px;
+    right: 8px;
+    border-left: none;
+    border-top: none;
+}
+.practice-card, .note-card, .session-card, .portal-calendar-card {
+    position: relative;
+}
+
+.portal-card h2 {
+    font-family: var(--sans);
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.portal-card p {
+    color: var(--light-gray);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.portal-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--dark-gray);
+    border: 1px solid var(--mid-gray);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    border-radius: 3px;
+    margin-bottom: 14px;
+}
+
+.portal-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.portal-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.portal-btn:hover {
+    opacity: 0.85;
+}
+
+.portal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.portal-note {
+    font-size: 0.7rem;
+    color: var(--mid-gray);
+    margin-top: 16px;
+}
+
+.portal-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--mid-gray);
+    color: var(--white);
+}
+
+.portal-btn-apple {
+    background: var(--white);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.portal-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--mid-gray);
+    font-size: 0.65rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    margin: 20px 0;
+}
+
+.portal-divider::before,
+.portal-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--dark-gray);
+}
+
+.portal-divider span {
+    padding: 0 12px;
+}
+
+.portal-links-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portal-links-row a {
+    font-size: 0.7rem;
+    color: var(--light-gray);
+    text-decoration: underline;
+}
+
+.portal-links-row a:hover {
+    color: var(--gold);
+}
+
+.portal-error {
+    display: none;
+    background: rgba(200, 60, 60, 0.15);
+    border: 1px solid rgba(200, 60, 60, 0.4);
+    color: #e08787;
+    font-size: 0.75rem;
+    padding: 10px 14px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+}
+
+.portal-error.show {
+    display: block;
+}
+
+/* ---------- Dashboard ---------- */
+
+.portal-dashboard {
+    display: none;
+    padding: 0 24px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.portal-dashboard.show {
+    display: block;
+}
+
+.portal-shell {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+
+.portal-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.portal-sidebar-top {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--dark-gray);
+}
+
+.portal-sidebar-top h2 {
+    font-family: var(--sans);
+    font-size: 1.4rem;
+    color: var(--white);
+}
+
+.portal-sidebar-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+}
+
+.portal-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.portal-nav-group-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin: 16px 0 4px;
+}
+
+.portal-nav-group-label:first-child {
+    margin-top: 0;
+}
+
+.portal-nav-btn {
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-left: 2px solid transparent;
+    color: var(--light-gray);
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.02rem;
+    cursor: pointer;
+    border-radius: 0 3px 3px 0;
+    transition: all 0.2s ease;
+}
+
+.portal-nav-btn:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.portal-nav-btn.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(201, 169, 98, 0.08);
+}
+
+.portal-signout-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--mid-gray);
+    color: var(--light-gray);
+    padding: 10px 18px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.portal-signout-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* ---------- Mobile nav (dropdown, hidden on desktop) ---------- */
+
+.portal-mobile-nav {
+    display: none;
+}
+
+/* ---------- Main content ---------- */
+
+.portal-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.portal-tab-content {
+    display: none;
+}
+
+.portal-tab-content.active {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .portal-shell {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .portal-sidebar {
+        display: none;
+    }
+
+    .portal-mobile-nav {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        background: var(--dark);
+        border: 1px solid var(--mid-gray);
+        color: var(--white);
+        font-family: var(--sans);
+        font-size: 0.8rem;
+        border-radius: 3px;
+        margin-bottom: 28px;
+    }
+
+    .portal-main {
+        width: 100%;
+    }
+}
+
+.portal-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.portal-filter-btn {
+    background: transparent;
+    border: 1px solid var(--dark-gray);
+    color: var(--light-gray);
+    padding: 6px 14px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.portal-filter-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.portal-loading,
+.portal-empty {
+    text-align: center;
+    color: var(--light-gray);
+    font-size: 0.8rem;
+    padding: 60px 20px;
+}
+
+/* ---------- Coming Soon (inline empty state) ----------
+   Shown inside a portal tab instead of a plain "nothing here yet" line,
+   echoing the site's 404/Coming Soon page look at dashboard scale. */
+.portal-coming-soon {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 70px 24px;
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    background: var(--dark);
+}
+
+.portal-coming-soon-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--sans);
+    font-size: clamp(3rem, 12vw, 6rem);
+    letter-spacing: 0.15rem;
+    color: var(--dark-gray);
+    opacity: 0.5;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.portal-coming-soon-content {
+    position: relative;
+    z-index: 1;
+}
+
+.portal-coming-soon-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.portal-coming-soon-title {
+    font-family: var(--sans);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--white);
+    max-width: 420px;
+    margin: 0 auto 8px;
+    line-height: 1.5;
+}
+
+.portal-coming-soon-sub {
+    font-size: 0.78rem;
+    color: var(--light-gray);
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ---------- Live Sessions calendar ---------- */
+
+.portal-calendar-card {
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    background: var(--dark);
+}
+
+.portal-calendar-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dark-gray);
+}
+
+.portal-calendar-card-header h3 {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.portal-calendar-card-header p {
+    font-size: 0.75rem;
+    color: var(--light-gray);
+}
+
+.portal-calendar-frame-wrap {
+    background: var(--white);
+    line-height: 0;
+}
+
+.portal-calendar-frame-wrap iframe {
+    width: 100%;
+    display: block;
+    border: 0;
+    height: 550px;
+}
+
+@media (max-width: 640px) {
+    .portal-calendar-frame-wrap iframe {
+        height: 420px;
+    }
+}
+
+/* Practice tests */
+
+.practice-card {
+    background: var(--dark);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.practice-subject {
+    font-size: 0.6rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.practice-question {
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.practice-choices {
+    display: grid;
+    gap: 8px;
+}
+
+.choice-btn {
+    text-align: left;
+    background: var(--dark-gray);
+    border: 1px solid var(--mid-gray);
+    color: var(--white);
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.choice-btn:hover {
+    border-color: var(--gold);
+}
+
+.choice-btn.correct {
+    background: rgba(90, 170, 100, 0.2);
+    border-color: #5aaa64;
+}
+
+.choice-btn.incorrect {
+    background: rgba(200, 60, 60, 0.15);
+    border-color: #c83c3c;
+}
+
+.choice-btn:disabled {
+    cursor: default;
+}
+
+.practice-explanation {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--dark-gray);
+    font-size: 0.78rem;
+    color: var(--light-gray);
+    line-height: 1.6;
+}
+
+.practice-explanation.show {
+    display: block;
+}
+
+/* Flashcards */
+
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.flashcard {
+    perspective: 1000px;
+    height: 180px;
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--dark);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: var(--white);
+}
+
+.flashcard-face.back {
+    transform: rotateY(180deg);
+    color: var(--gold);
+}
+
+.flashcard-subject {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 0.55rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+}
+
+/* Study notes */
+
+.note-card {
+    background: var(--dark);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+}
+
+.note-title {
+    font-family: var(--sans);
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+
+.note-subject {
+    font-size: 0.6rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.note-content {
+    font-size: 0.8rem;
+    color: var(--light-gray);
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.note-file-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+}
+
+.note-image {
+    display: block;
+    max-width: 100%;
+    border-radius: 4px;
+    margin-top: 14px;
+    border: 1px solid var(--dark-gray);
+}
+
+/* Live sessions */
+
+.session-card {
+    background: var(--dark);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.session-info h3 {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+
+.session-datetime {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.05rem;
+    margin-bottom: 8px;
+}
+
+.session-desc {
+    font-size: 0.78rem;
+    color: var(--light-gray);
+    line-height: 1.6;
+    max-width: 460px;
+}
+
+.session-spots {
+    font-size: 0.65rem;
+    color: var(--mid-gray);
+    margin-top: 8px;
+    letter-spacing: 0.05rem;
+}
+
+.session-reserve-btn {
+    flex-shrink: 0;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 12px 22px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.session-reserve-btn:disabled {
+    background: var(--mid-gray);
+    color: var(--light-gray);
+    cursor: default;
+}
+
+.session-reserve-btn.reserved {
+    background: transparent;
+    border: 1px solid #5aaa64;
+    color: #5aaa64;
+}
+
+@media (max-width: 640px) {
+    .session-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .session-reserve-btn {
+        width: 100%;
+    }
+}
+
+/* ---------- Messages (DM with Meisha) ---------- */
+
+.portal-dm-card {
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+    max-height: 70vh;
+}
+
+.portal-dm-thread {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 6px;
+    margin-bottom: 14px;
+}
+
+.portal-dm-bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.portal-dm-bubble p {
+    margin: 0;
+}
+
+.portal-dm-bubble.from-member {
+    align-self: flex-end;
+    background: var(--gold);
+    color: var(--black);
+    border-bottom-right-radius: 3px;
+}
+
+.portal-dm-bubble.from-admin {
+    align-self: flex-start;
+    background: var(--dark-gray);
+    color: var(--white);
+    border: 1px solid var(--mid-gray);
+    border-bottom-left-radius: 3px;
+}
+
+.portal-dm-empty {
+    color: var(--light-gray);
+    font-size: 0.8rem;
+    text-align: center;
+    margin: auto;
+    padding: 20px;
+}
+
+.portal-dm-form {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.portal-dm-form textarea {
+    flex: 1;
+    resize: none;
+    height: 46px;
+    padding: 12px 14px;
+    background: var(--dark-gray);
+    border: 1px solid var(--mid-gray);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    border-radius: 3px;
+}
+
+.portal-dm-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.portal-dm-form .portal-btn {
+    width: auto;
+    padding: 0 24px;
+    flex-shrink: 0;
+}
+
+/* ---------- Support / Donate ---------- */
+
+.portal-donate-card {
+    max-width: 520px;
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+    padding: 40px 34px;
+    position: relative;
+}
+
+.portal-donate-card h3 {
+    font-family: var(--sans);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 14px;
+}
+
+.portal-donate-copy {
+    color: var(--light-gray);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.portal-donate-btn {
+    width: auto;
+    display: inline-block;
+    padding: 14px 32px;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* ---------- Settings ---------- */
+
+.portal-settings-form {
+    max-width: 460px;
+}
+
+.portal-settings-field {
+    margin-bottom: 18px;
+}
+
+.portal-settings-field label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.portal-settings-toggles {
+    margin: 28px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--dark-gray);
+    border-radius: 4px;
+}
+
+.portal-settings-toggles-label {
+    font-size: 0.75rem;
+    color: var(--light-gray);
+    margin-bottom: 14px;
+}
+
+.portal-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--white);
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.portal-toggle-row input {
+    width: auto;
+    accent-color: var(--gold);
+}
+
+@media (max-width: 640px) {
+    .portal-dm-card {
+        height: 460px;
+    }
+    .portal-donate-card {
+        padding: 30px 22px;
+    }
+}

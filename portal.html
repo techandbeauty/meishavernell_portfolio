@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Portal | MEISHA VERNELL</title>
+    <link rel="icon" href="brand/mv-logo.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="main.css">
+
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+    <div class="noise"></div>
+
+    <!-- Village background layer (photo/video Meisha uploads from the
+         admin dashboard). Hidden unless a non-military section is active. -->
+    <div class="village-bg-layer" id="villageBgLayer" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-links" id="navLinks">
+            <a href="connect.html" class="nav-link" role="link" tabindex="0">Connect with Mei</a>
+            <a href="gallery-firestore.html" class="nav-link" role="link" tabindex="0">The Lookbook</a>
+        </div>
+
+        <a href="index.html" class="nav-home" aria-label="Home"><img src="brand/mv-logo.png" alt="Meisha Vernell, home" class="mv-logo"></a>
+
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Hero -->
+    <section class="portal-hero">
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <p class="mission-eyebrow" style="justify-content: center;">Status: Portal Online</p>
+        <h1 data-reveal>MEMBER PORTAL</h1>
+        <p>Your exclusive perks, all in one place</p>
+    </section>
+
+    <!-- Login Gate -->
+    <div class="portal-login-wrap" id="portalLoginWrap">
+        <div class="portal-card">
+            <div class="portal-error" id="portalError"></div>
+
+            <!-- Shown while completing a magic-link sign-in -->
+            <div id="portalCompleting" style="display:none;">
+                <h2>Signing you in…</h2>
+                <p>One moment.</p>
+            </div>
+
+            <!-- Shown if the link was opened on a different device/browser -->
+            <div id="portalConfirmEmail" style="display:none;">
+                <h2>Confirm your email</h2>
+                <p>You opened this link on a different device. Enter the email you signed up with to finish signing in.</p>
+                <form id="confirmEmailForm">
+                    <input type="email" class="portal-input" id="confirmEmailInput" placeholder="your@email.com" required>
+                    <button type="submit" class="portal-btn">Confirm & Sign In</button>
+                </form>
+            </div>
+
+            <!-- Shown for returning members with no link -->
+            <div id="portalRequestLink">
+                <h2>Member Login</h2>
+                <p>Choose how you'd like to sign in.</p>
+
+                <button type="button" class="portal-btn portal-btn-apple" id="appleSignInBtn">
+                    <svg viewBox="0 0 384 512" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    Continue with Apple
+                </button>
+
+                <div class="portal-divider"><span>or</span></div>
+
+                <form id="passwordForm">
+                    <input type="email" class="portal-input" id="passwordEmail" placeholder="your@email.com" required>
+                    <input type="password" class="portal-input" id="passwordInput" placeholder="Password" required minlength="6">
+                    <button type="submit" class="portal-btn" id="passwordSubmitBtn">Log In</button>
+                </form>
+                <div class="portal-links-row">
+                    <a href="#" id="toggleSignupLink">New here? Create an account</a>
+                    <a href="#" id="forgotPasswordPortalLink">Forgot password?</a>
+                </div>
+
+                <div class="portal-divider"><span>or</span></div>
+
+                <form id="requestLinkForm">
+                    <input type="email" class="portal-input" id="requestLinkEmail" placeholder="your@email.com" required>
+                    <button type="submit" class="portal-btn portal-btn-secondary" id="requestLinkBtn">Email Me a Sign-In Link</button>
+                </form>
+            </div>
+
+            <!-- Shown right after a link is sent from this page -->
+            <div id="portalLinkSent" style="display:none;">
+                <h2>Check Your Email</h2>
+                <p>We sent a sign-in link to your inbox. Click it to come back here signed in.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (shown once signed in) -->
+    <div class="portal-dashboard" id="portalDashboard">
+        <div class="portal-shell">
+
+            <!-- Sidebar (desktop) -->
+            <aside class="portal-sidebar">
+                <div class="portal-sidebar-top">
+                    <h2 id="portalGreeting">Welcome</h2>
+                    <p class="portal-sidebar-sub">Member Portal</p>
+                </div>
+
+                <nav class="portal-nav" id="portalNav">
+                    <p class="portal-nav-group-label">ASVAB / Military</p>
+                    <button class="portal-nav-btn active" data-section="practice" data-pref="showPractice">Practice Tests</button>
+                    <button class="portal-nav-btn" data-section="flashcards" data-pref="showFlashcards">Flashcards</button>
+                    <button class="portal-nav-btn" data-section="notes" data-pref="showNotes">Study Notes</button>
+                    <button class="portal-nav-btn" data-section="sessions" data-pref="showSessions">Live Sessions</button>
+
+                    <p class="portal-nav-group-label">The Village</p>
+                    <button class="portal-nav-btn" data-section="village" data-pref="showVillage">The Village</button>
+                    <button class="portal-nav-btn" data-section="messages" data-pref="showMessages">Messages</button>
+                    <button class="portal-nav-btn" data-section="donate" data-pref="showDonate">Support / Donate</button>
+
+                    <p class="portal-nav-group-label">Account</p>
+                    <button class="portal-nav-btn" data-section="settings">Settings</button>
+                </nav>
+
+                <button class="portal-signout-btn" id="signOutBtn">Sign Out</button>
+            </aside>
+
+            <!-- Nav (mobile) -->
+            <select class="portal-mobile-nav" id="portalMobileNav">
+                <optgroup label="ASVAB / Military">
+                    <option value="practice" data-pref="showPractice">Practice Tests</option>
+                    <option value="flashcards" data-pref="showFlashcards">Flashcards</option>
+                    <option value="notes" data-pref="showNotes">Study Notes</option>
+                    <option value="sessions" data-pref="showSessions">Live Sessions</option>
+                </optgroup>
+                <optgroup label="The Village">
+                    <option value="village" data-pref="showVillage">The Village</option>
+                    <option value="messages" data-pref="showMessages">Messages</option>
+                    <option value="donate" data-pref="showDonate">Support / Donate</option>
+                </optgroup>
+                <optgroup label="Account">
+                    <option value="settings">Settings</option>
+                </optgroup>
+            </select>
+
+            <main class="portal-main">
+
+                <!-- Practice Tests -->
+                <div class="portal-tab-content active" id="practice-tab" data-section-content="practice">
+                    <div class="portal-filters" id="practiceFilters"></div>
+                    <div id="practiceList"><div class="portal-loading">Loading practice tests…</div></div>
+                </div>
+
+                <!-- Flashcards -->
+                <div class="portal-tab-content" id="flashcards-tab" data-section-content="flashcards">
+                    <div class="portal-filters" id="flashcardFilters"></div>
+                    <div class="flashcard-grid" id="flashcardList"><div class="portal-loading">Loading flashcards…</div></div>
+                </div>
+
+                <!-- Study Notes -->
+                <div class="portal-tab-content" id="notes-tab" data-section-content="notes">
+                    <div class="portal-filters" id="notesFilters"></div>
+                    <div id="notesList"><div class="portal-loading">Loading study notes…</div></div>
+                </div>
+
+                <!-- Live Sessions -->
+                <div class="portal-tab-content" id="sessions-tab" data-section-content="sessions">
+                    <div id="sessionsList"><div class="portal-loading">Loading sessions…</div></div>
+                </div>
+
+                <!-- The Village -->
+                <div class="portal-tab-content" id="village-tab" data-section-content="village">
+                    <div id="villageContent"></div>
+                </div>
+
+                <!-- Messages -->
+                <div class="portal-tab-content" id="messages-tab" data-section-content="messages">
+                    <div class="portal-dm-card">
+                        <div class="portal-dm-thread" id="dmThread"><div class="portal-loading">Loading messages…</div></div>
+                        <form class="portal-dm-form" id="dmForm">
+                            <textarea id="dmInput" placeholder="Message Meisha..." required></textarea>
+                            <button type="submit" class="portal-btn" id="dmSendBtn">Send</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Support / Donate -->
+                <div class="portal-tab-content" id="donate-tab" data-section-content="donate">
+                    <div class="portal-donate-card">
+                        <p class="mission-eyebrow">Support the Village</p>
+                        <h3>Help keep this work going.</h3>
+                        <p class="portal-donate-copy">
+                            Every contribution helps fund free ASVAB prep, live sessions, and everything else built
+                            here. Checkout is secure and handled entirely by Stripe - card, Apple Pay, and Cash App
+                            Pay are all supported. You choose the amount on the next screen.
+                        </p>
+                        <a class="portal-btn portal-donate-btn" id="donateBtn" href="#" target="_blank" rel="noopener">Donate Securely</a>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="portal-tab-content" id="settings-tab" data-section-content="settings">
+                    <form class="portal-settings-form" id="settingsForm">
+                        <div class="portal-error" id="settingsStatus"></div>
+
+                        <div class="portal-settings-field">
+                            <label for="settingsName">Full Name</label>
+                            <input type="text" class="portal-input" id="settingsName" placeholder="Full Name">
+                        </div>
+                        <div class="portal-settings-field">
+                            <label for="settingsPhone">Phone Number</label>
+                            <input type="tel" class="portal-input" id="settingsPhone" placeholder="(555) 555-5555">
+                        </div>
+
+                        <div class="portal-settings-toggles">
+                            <p class="portal-settings-toggles-label">What do you want to see in your portal?</p>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowPractice"> Practice Tests</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowFlashcards"> Flashcards</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowNotes"> Study Notes</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowSessions"> Live Sessions</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowVillage"> The Village</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowMessages"> Messages</label>
+                            <label class="portal-toggle-row"><input type="checkbox" id="prefShowDonate"> Support / Donate</label>
+                        </div>
+
+                        <button type="submit" class="portal-btn" id="settingsSaveBtn">Save Settings</button>
+                    </form>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script>
+        'use strict';
+
+        // ============================================
+        // WORD-BY-WORD REVEAL ANIMATION
+        // ============================================
+        document.querySelectorAll('[data-reveal]').forEach(el => {
+            const words = el.textContent.trim().split(/\s+/);
+            el.innerHTML = words
+                .map((w, i) => `<span class="reveal-word" style="animation-delay:${(i * 0.12).toFixed(2)}s">${w}</span>`)
+                .join(' ');
+        });
+
+        // ============================================
+        // CONFIG
+        // ============================================
+        const CLOUDINARY_CLOUD_NAME = 'didqb05ko';
+
+        // Fill this in with your Stripe Payment Link once it's created
+        // (see the setup steps Claude gave you). Until then the Donate
+        // button will show a friendly "not set up yet" message instead
+        // of a broken link.
+        const STRIPE_PAYMENT_LINK = 'YOUR_STRIPE_PAYMENT_LINK';
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const loginWrap = document.getElementById('portalLoginWrap');
+        const dashboard = document.getElementById('portalDashboard');
+        const errorBox = document.getElementById('portalError');
+
+        function showError(msg) {
+            errorBox.style.background = '';
+            errorBox.style.borderColor = '';
+            errorBox.style.color = '';
+            errorBox.textContent = msg;
+            errorBox.classList.add('show');
+        }
+
+        function showSuccessMsg(msg) {
+            errorBox.style.background = 'rgba(90,170,100,0.15)';
+            errorBox.style.borderColor = 'rgba(90,170,100,0.4)';
+            errorBox.style.color = '#8fce9a';
+            errorBox.textContent = msg;
+            errorBox.classList.add('show');
+        }
+
+        function showLoginState(which) {
+            ['portalCompleting', 'portalConfirmEmail', 'portalRequestLink', 'portalLinkSent'].forEach(id => {
+                document.getElementById(id).style.display = (id === which) ? 'block' : 'none';
+            });
+        }
+
+        // ============================================
+        // MAGIC LINK COMPLETION
+        // ============================================
+        async function completeSignInIfNeeded() {
+            if (!auth.isSignInWithEmailLink(window.location.href)) return false;
+
+            let email = window.localStorage.getItem('mvPendingEmail');
+
+            if (!email) {
+                showLoginState('portalConfirmEmail');
+                return true; // wait for the confirm-email form
+            }
+
+            showLoginState('portalCompleting');
+            try {
+                await auth.signInWithEmailLink(email, window.location.href);
+                window.localStorage.removeItem('mvPendingEmail');
+                // Clean the magic-link params out of the URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (err) {
+                console.error(err);
+                showError('That sign-in link is invalid or expired. Request a new one below.');
+                showLoginState('portalRequestLink');
+            }
+            return true;
+        }
+
+        document.getElementById('confirmEmailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('confirmEmailInput').value.trim().toLowerCase();
+            showLoginState('portalCompleting');
+            try {
+                await auth.signInWithEmailLink(email, window.location.href);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (err) {
+                console.error(err);
+                showError('That email doesn\'t match this link. Double check and try again.');
+                showLoginState('portalConfirmEmail');
+            }
+        });
+
+        // ============================================
+        // RETURNING MEMBER: request a fresh link
+        // ============================================
+        document.getElementById('requestLinkForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('requestLinkEmail').value.trim().toLowerCase();
+            const btn = document.getElementById('requestLinkBtn');
+            btn.disabled = true;
+            btn.textContent = 'Sending…';
+
+            try {
+                const actionCodeSettings = {
+                    url: window.location.origin + window.location.pathname,
+                    handleCodeInApp: true
+                };
+                await auth.sendSignInLinkToEmail(email, actionCodeSettings);
+                window.localStorage.setItem('mvPendingEmail', email);
+                showLoginState('portalLinkSent');
+            } catch (err) {
+                console.error(err);
+                showError('Could not send the link. Please check the email and try again.');
+                btn.disabled = false;
+                btn.textContent = 'Email Me a Sign-In Link';
+            }
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', () => auth.signOut());
+
+        // ============================================
+        // EMAIL + PASSWORD (log in / create account / reset)
+        // ============================================
+        let isSignupMode = false;
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordSubmitBtn = document.getElementById('passwordSubmitBtn');
+        const toggleSignupLink = document.getElementById('toggleSignupLink');
+
+        toggleSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isSignupMode = !isSignupMode;
+            passwordSubmitBtn.textContent = isSignupMode ? 'Create Account' : 'Log In';
+            toggleSignupLink.textContent = isSignupMode
+                ? 'Already a member? Log in'
+                : 'New here? Create an account';
+        });
+
+        passwordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('passwordEmail').value.trim().toLowerCase();
+            const password = document.getElementById('passwordInput').value;
+
+            errorBox.classList.remove('show');
+            passwordSubmitBtn.disabled = true;
+            passwordSubmitBtn.textContent = isSignupMode ? 'Creating…' : 'Logging In…';
+
+            try {
+                if (isSignupMode) {
+                    await auth.createUserWithEmailAndPassword(email, password);
+                } else {
+                    await auth.signInWithEmailAndPassword(email, password);
+                }
+                // onAuthStateChanged takes over from here
+            } catch (err) {
+                console.error(err);
+                showError(err.message);
+                passwordSubmitBtn.disabled = false;
+                passwordSubmitBtn.textContent = isSignupMode ? 'Create Account' : 'Log In';
+            }
+        });
+
+        document.getElementById('forgotPasswordPortalLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('passwordEmail').value.trim().toLowerCase();
+            errorBox.classList.remove('show');
+
+            if (!email) {
+                showError('Enter your email above first, then click "Forgot password?"');
+                return;
+            }
+
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showSuccessMsg('Password reset link sent - check your inbox.');
+            } catch (err) {
+                console.error(err);
+                showError(err.message);
+            }
+        });
+
+        // ============================================
+        // SIGN IN WITH APPLE
+        // ============================================
+        document.getElementById('appleSignInBtn').addEventListener('click', () => {
+            const provider = new firebase.auth.OAuthProvider('apple.com');
+            provider.addScope('email');
+            provider.addScope('name');
+            auth.signInWithRedirect(provider);
+        });
+
+        // Apple only includes the user's name on the very first sign-in,
+        // delivered via the redirect result rather than auth.currentUser.
+        auth.getRedirectResult().then((result) => {
+            if (result && result.user && result.additionalUserInfo && result.additionalUserInfo.profile) {
+                const profile = result.additionalUserInfo.profile;
+                const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+                if (name) window.localStorage.setItem('mvPendingName', name);
+            }
+        }).catch((err) => {
+            if (err && err.code && err.code !== 'auth/no-current-user') {
+                console.error(err);
+                showError(err.message);
+            }
+        });
+
+        // ============================================
+        // AUTH STATE -> show login gate or dashboard
+        // ============================================
+        const DEFAULT_PREFERENCES = {
+            showPractice: true,
+            showFlashcards: true,
+            showNotes: true,
+            showSessions: true,
+            showVillage: true,
+            showMessages: true,
+            showDonate: true
+        };
+
+        async function ensureMemberProfile(user) {
+            const ref = db.collection('members').doc(user.uid);
+            const snap = await ref.get();
+            const pendingName = window.localStorage.getItem('mvPendingName') || user.displayName || '';
+
+            const data = {
+                email: user.email,
+                lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            if (pendingName) data.fullName = pendingName;
+            if (!snap.exists) {
+                data.joinedAt = firebase.firestore.FieldValue.serverTimestamp();
+                data.phone = '';
+                data.preferences = DEFAULT_PREFERENCES;
+            }
+
+            await ref.set(data, { merge: true });
+            window.localStorage.removeItem('mvPendingName');
+
+            const finalSnap = await ref.get();
+            return finalSnap.data();
+        }
+
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                loginWrap.style.display = 'none';
+                dashboard.classList.add('show');
+                const profile = await ensureMemberProfile(user);
+                document.getElementById('portalGreeting').textContent =
+                    `Welcome, ${(profile.fullName || user.email).split(' ')[0]}`;
+
+                populateSettingsForm(profile);
+                applyPreferences(profile.preferences || DEFAULT_PREFERENCES);
+
+                loadPracticeTests();
+                loadFlashcards();
+                loadStudyNotes();
+                loadLiveSessions(user.uid, user.email);
+                loadVillageBackground();
+                loadDmThread(user.uid);
+            } else {
+                dashboard.classList.remove('show');
+                loginWrap.style.display = 'block';
+                const handled = await completeSignInIfNeeded();
+                if (!handled) showLoginState('portalRequestLink');
+            }
+        });
+
+        // ============================================
+        // SIDEBAR NAV + SECTION SWITCHING + DUAL THEMING
+        // Military/ASVAB sections keep the starfield/HUD theme built
+        // earlier. Everything else (Village, Messages, Donate, Settings)
+        // switches to Meisha's uploaded photo/video background.
+        // ============================================
+        const MILITARY_SECTIONS = ['practice', 'flashcards', 'notes', 'sessions'];
+
+        function setTheme(section) {
+            const isVillage = !MILITARY_SECTIONS.includes(section);
+            document.body.classList.toggle('theme-village', isVillage);
+            document.body.classList.toggle('theme-military', !isVillage);
+        }
+
+        function setActiveSection(section) {
+            document.querySelectorAll('.portal-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === section));
+            document.querySelectorAll('.portal-tab-content').forEach(t => t.classList.toggle('active', t.dataset.sectionContent === section));
+            const mobileNav = document.getElementById('portalMobileNav');
+            if (mobileNav.value !== section) mobileNav.value = section;
+            setTheme(section);
+        }
+
+        document.querySelectorAll('.portal-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => setActiveSection(btn.dataset.section));
+        });
+        document.getElementById('portalMobileNav').addEventListener('change', (e) => setActiveSection(e.target.value));
+
+        // ============================================
+        // PREFERENCES - hide nav items/options a member has turned off,
+        // and bounce off a section that just got hidden.
+        // ============================================
+        function applyPreferences(prefs) {
+            document.querySelectorAll('.portal-nav-btn[data-pref]').forEach(btn => {
+                btn.style.display = prefs[btn.dataset.pref] === false ? 'none' : '';
+            });
+            document.querySelectorAll('#portalMobileNav option[data-pref]').forEach(opt => {
+                opt.disabled = prefs[opt.dataset.pref] === false;
+            });
+
+            const activeBtn = document.querySelector('.portal-nav-btn.active');
+            const activeHidden = activeBtn && activeBtn.dataset.pref && prefs[activeBtn.dataset.pref] === false;
+            if (activeHidden) {
+                const fallback = Array.from(document.querySelectorAll('.portal-nav-btn'))
+                    .find(b => b.style.display !== 'none');
+                if (fallback) setActiveSection(fallback.dataset.section);
+            }
+        }
+
+        // ============================================
+        // SETTINGS - name, phone, per-feature preference toggles
+        // ============================================
+        function populateSettingsForm(profile) {
+            document.getElementById('settingsName').value = profile.fullName || '';
+            document.getElementById('settingsPhone').value = profile.phone || '';
+            const prefs = { ...DEFAULT_PREFERENCES, ...(profile.preferences || {}) };
+            document.getElementById('prefShowPractice').checked = prefs.showPractice;
+            document.getElementById('prefShowFlashcards').checked = prefs.showFlashcards;
+            document.getElementById('prefShowNotes').checked = prefs.showNotes;
+            document.getElementById('prefShowSessions').checked = prefs.showSessions;
+            document.getElementById('prefShowVillage').checked = prefs.showVillage;
+            document.getElementById('prefShowMessages').checked = prefs.showMessages;
+            document.getElementById('prefShowDonate').checked = prefs.showDonate;
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const btn = document.getElementById('settingsSaveBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving…';
+
+            const fullName = document.getElementById('settingsName').value.trim();
+            const preferences = {
+                showPractice: document.getElementById('prefShowPractice').checked,
+                showFlashcards: document.getElementById('prefShowFlashcards').checked,
+                showNotes: document.getElementById('prefShowNotes').checked,
+                showSessions: document.getElementById('prefShowSessions').checked,
+                showVillage: document.getElementById('prefShowVillage').checked,
+                showMessages: document.getElementById('prefShowMessages').checked,
+                showDonate: document.getElementById('prefShowDonate').checked
+            };
+
+            const statusBox = document.getElementById('settingsStatus');
+
+            try {
+                await db.collection('members').doc(user.uid).set({
+                    fullName,
+                    phone: document.getElementById('settingsPhone').value.trim(),
+                    preferences
+                }, { merge: true });
+
+                applyPreferences(preferences);
+                if (fullName) {
+                    document.getElementById('portalGreeting').textContent = `Welcome, ${fullName.split(' ')[0]}`;
+                }
+
+                statusBox.style.background = 'rgba(90,170,100,0.15)';
+                statusBox.style.borderColor = 'rgba(90,170,100,0.4)';
+                statusBox.style.color = '#8fce9a';
+                statusBox.textContent = '✓ Settings saved';
+                statusBox.classList.add('show');
+                setTimeout(() => statusBox.classList.remove('show'), 3000);
+            } catch (err) {
+                console.error(err);
+                statusBox.style.background = '';
+                statusBox.style.borderColor = '';
+                statusBox.style.color = '';
+                statusBox.textContent = `Error: ${err.message}`;
+                statusBox.classList.add('show');
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Save Settings';
+        });
+
+        // ============================================
+        // THE VILLAGE (placeholder - Meisha adds real content later,
+        // no code changes needed)
+        // ============================================
+        document.getElementById('villageContent').innerHTML = renderComingSoon({
+            watermark: 'VILLAGE',
+            eyebrow: 'The Village',
+            title: "This is your space in Meisha's world.",
+            sub: 'Life updates, behind-the-scenes moments, and community content are coming here soon.'
+        });
+
+        // ============================================
+        // VILLAGE BACKGROUND (photo or video Meisha uploads from the
+        // admin dashboard's Site Photos tab)
+        // ============================================
+        async function loadVillageBackground() {
+            const layer = document.getElementById('villageBgLayer');
+            try {
+                const [imgRes, vidRes] = await Promise.all([
+                    fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/list/mv-village-bg.json?_=${Date.now()}`),
+                    fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/list/mv-village-bg.json?_=${Date.now()}`)
+                ]);
+                const imgData = await imgRes.json().catch(() => ({ resources: [] }));
+                const vidData = await vidRes.json().catch(() => ({ resources: [] }));
+
+                if (vidData.resources && vidData.resources.length) {
+                    const r = vidData.resources[0];
+                    layer.innerHTML = `<video autoplay muted loop playsinline src="https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload/q_auto/${r.public_id}.${r.format}"></video><div class="village-bg-overlay"></div>`;
+                } else if (imgData.resources && imgData.resources.length) {
+                    const r = imgData.resources[0];
+                    layer.innerHTML = `<img src="https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/q_auto,f_auto/${r.public_id}.${r.format}" alt=""><div class="village-bg-overlay"></div>`;
+                }
+            } catch (err) {
+                console.log('No Village background set yet (safe to ignore):', err.message);
+            }
+        }
+
+        // ============================================
+        // MESSAGES - a simple DM thread between this member and Meisha
+        // ============================================
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        let dmUnsubscribe = null;
+
+        function loadDmThread(uid) {
+            const threadEl = document.getElementById('dmThread');
+            if (dmUnsubscribe) dmUnsubscribe();
+
+            dmUnsubscribe = db.collection('dmThreads').doc(uid).collection('messages')
+                .orderBy('sentAt', 'asc')
+                .onSnapshot(snap => {
+                    const messages = snap.docs.map(d => d.data());
+                    if (messages.length === 0) {
+                        threadEl.innerHTML = '<div class="portal-dm-empty">Say hello! Messages you send here go straight to Meisha.</div>';
+                        return;
+                    }
+                    threadEl.innerHTML = messages.map(m => `
+                        <div class="portal-dm-bubble ${m.sender === 'admin' ? 'from-admin' : 'from-member'}">
+                            <p>${escapeHtml(m.text)}</p>
+                        </div>
+                    `).join('');
+                    threadEl.scrollTop = threadEl.scrollHeight;
+                }, err => {
+                    console.error(err);
+                    threadEl.innerHTML = '<div class="portal-empty">Could not load messages.</div>';
+                });
+        }
+
+        document.getElementById('dmForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const input = document.getElementById('dmInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const btn = document.getElementById('dmSendBtn');
+            btn.disabled = true;
+
+            try {
+                const threadRef = db.collection('dmThreads').doc(user.uid);
+                const greetingName = (document.getElementById('portalGreeting').textContent || '').replace('Welcome, ', '');
+
+                await threadRef.set({
+                    memberName: greetingName,
+                    memberEmail: user.email,
+                    lastMessageText: text,
+                    lastMessageAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    unreadByAdmin: true
+                }, { merge: true });
+
+                await threadRef.collection('messages').add({
+                    sender: 'member',
+                    text,
+                    sentAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                input.value = '';
+            } catch (err) {
+                console.error(err);
+                alert('Could not send message: ' + err.message);
+            }
+
+            btn.disabled = false;
+        });
+
+        // ============================================
+        // DONATE - opens Meisha's Stripe Payment Link (handles card,
+        // Apple Pay, and Cash App Pay - no backend needed on this site)
+        // ============================================
+        const donateBtn = document.getElementById('donateBtn');
+        if (STRIPE_PAYMENT_LINK && STRIPE_PAYMENT_LINK !== 'YOUR_STRIPE_PAYMENT_LINK') {
+            donateBtn.href = STRIPE_PAYMENT_LINK;
+        } else {
+            donateBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("Donations aren't set up yet - check back soon!");
+            });
+        }
+
+        // ============================================
+        // COMING SOON (inline empty state, matches the site's
+        // 404/Coming Soon pages at dashboard scale)
+        // ============================================
+        function renderComingSoon({ watermark = 'SOON', eyebrow = 'Coming Soon', title, sub }) {
+            return `
+                <div class="portal-coming-soon">
+                    <div class="portal-coming-soon-watermark" aria-hidden="true">${watermark}</div>
+                    <div class="portal-coming-soon-content">
+                        <p class="portal-coming-soon-eyebrow">${eyebrow}</p>
+                        <p class="portal-coming-soon-title">${title}</p>
+                        <p class="portal-coming-soon-sub">${sub}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildFilters(container, items, listRenderFn) {
+            const subjects = [...new Set(items.map(i => i.subject).filter(Boolean))];
+            container.innerHTML = '<button class="portal-filter-btn active" data-subject="all">All</button>' +
+                subjects.map(s => `<button class="portal-filter-btn" data-subject="${s}">${s}</button>`).join('');
+
+            container.querySelectorAll('.portal-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    container.querySelectorAll('.portal-filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const subject = btn.dataset.subject;
+                    const filtered = subject === 'all' ? items : items.filter(i => i.subject === subject);
+                    listRenderFn(filtered);
+                });
+            });
+        }
+
+        // ============================================
+        // PRACTICE TESTS
+        // ============================================
+        async function loadPracticeTests() {
+            const listEl = document.getElementById('practiceList');
+            try {
+                const snap = await db.collection('practiceTests').orderBy('createdAt', 'desc').get();
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (items.length === 0) {
+                    listEl.innerHTML = renderComingSoon({
+                        eyebrow: 'Practice Tests',
+                        title: 'New practice questions are on the way.',
+                        sub: "Meisha is putting together ASVAB practice questions for you - check back soon."
+                    });
+                    return;
+                }
+
+                buildFilters(document.getElementById('practiceFilters'), items, renderPractice);
+                renderPractice(items);
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = '<div class="portal-empty">Could not load practice tests.</div>';
+            }
+        }
+
+        function renderPractice(items) {
+            const listEl = document.getElementById('practiceList');
+            listEl.innerHTML = items.map(item => `
+                <div class="practice-card">
+                    <div class="practice-subject">${item.subject || 'General'}</div>
+                    <div class="practice-question">${item.question}</div>
+                    <div class="practice-choices">
+                        ${(item.choices || []).map((choice, i) => `
+                            <button class="choice-btn" data-correct="${i === item.correctIndex}" data-question="${item.id}">${choice}</button>
+                        `).join('')}
+                    </div>
+                    <div class="practice-explanation" id="explain-${item.id}">${item.explanation || ''}</div>
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qId = btn.dataset.question;
+                    const card = btn.closest('.practice-card');
+                    card.querySelectorAll('.choice-btn').forEach(b => {
+                        b.disabled = true;
+                        if (b.dataset.correct === 'true') b.classList.add('correct');
+                    });
+                    if (btn.dataset.correct !== 'true') btn.classList.add('incorrect');
+                    const explain = document.getElementById(`explain-${qId}`);
+                    if (explain) explain.classList.add('show');
+                });
+            });
+        }
+
+        // ============================================
+        // FLASHCARDS
+        // ============================================
+        async function loadFlashcards() {
+            const listEl = document.getElementById('flashcardList');
+            try {
+                const snap = await db.collection('flashcards').orderBy('createdAt', 'desc').get();
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (items.length === 0) {
+                    listEl.innerHTML = renderComingSoon({
+                        eyebrow: 'Flashcards',
+                        title: 'Flashcards are being made.',
+                        sub: "Meisha is building out a flashcard deck for you - check back soon."
+                    });
+                    return;
+                }
+
+                buildFilters(document.getElementById('flashcardFilters'), items, renderFlashcards);
+                renderFlashcards(items);
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = '<div class="portal-empty">Could not load flashcards.</div>';
+            }
+        }
+
+        function renderFlashcards(items) {
+            const listEl = document.getElementById('flashcardList');
+            listEl.innerHTML = items.map(item => `
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-face front">
+                            <span class="flashcard-subject">${item.subject || ''}</span>
+                            ${item.front}
+                        </div>
+                        <div class="flashcard-face back">${item.back}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('.flashcard').forEach(card => {
+                card.addEventListener('click', () => card.classList.toggle('flipped'));
+            });
+        }
+
+        // ============================================
+        // STUDY NOTES
+        // ============================================
+        async function loadStudyNotes() {
+            const listEl = document.getElementById('notesList');
+            try {
+                const snap = await db.collection('studyNotes').orderBy('createdAt', 'desc').get();
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (items.length === 0) {
+                    listEl.innerHTML = renderComingSoon({
+                        eyebrow: 'Study Notes',
+                        title: 'Study notes are coming.',
+                        sub: "Meisha is writing up study notes and test-taking tips for you - check back soon."
+                    });
+                    return;
+                }
+
+                buildFilters(document.getElementById('notesFilters'), items, renderNotes);
+                renderNotes(items);
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = '<div class="portal-empty">Could not load study notes.</div>';
+            }
+        }
+
+        function renderNotes(items) {
+            const listEl = document.getElementById('notesList');
+            listEl.innerHTML = items.map(item => `
+                <div class="note-card">
+                    <div class="note-title">${item.title}</div>
+                    <div class="note-subject">${item.subject || 'General'}</div>
+                    <div class="note-content">${item.content || ''}</div>
+                    ${item.fileUrl && item.fileType === 'image'
+                        ? `<a href="${item.fileUrl}" target="_blank" rel="noopener"><img src="${item.fileUrl}" class="note-image" alt="${item.title}"></a>`
+                        : ''}
+                    ${item.fileUrl && item.fileType !== 'image'
+                        ? `<a class="note-file-link" href="${item.fileUrl}" target="_blank" rel="noopener">Download File →</a>`
+                        : ''}
+                </div>
+            `).join('');
+        }
+
+        // ============================================
+        // LIVE SESSIONS
+        // ============================================
+        function calendarCardHtml() {
+            return `
+                <div class="portal-calendar-card">
+                    <div class="portal-calendar-card-header">
+                        <h3>Live Session Calendar</h3>
+                        <p>This updates automatically whenever Meisha's availability changes - no need to refresh.</p>
+                    </div>
+                    <div class="portal-calendar-frame-wrap">
+                        <iframe src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FNew_York&amp;showTz=0&amp;showCalendars=0&amp;title=ASVAB%20PREP&amp;src=NjcxNzJkZjc0MDVmNjQ4NDNkMTYzZWQ2YzM4NGJiNDMwMTNmNGJkODQ2YTI0YjVmZTZjMTY2NDFlNWE5OWU5ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=ZW4udXNhI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23c0ca33&amp;color=%230b8043" style="border-width:0" scrolling="no" title="ASVAB Prep live session availability"></iframe>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadLiveSessions(uid, email) {
+            const listEl = document.getElementById('sessionsList');
+            try {
+                // Live session calendar + reservations only unlock once
+                // Meisha approves this member's session request (see the
+                // ASVAB Prep page's "Register for Live Sessions" form).
+                const approvedSnap = await db.collection('approvedForSessions').doc((email || '').toLowerCase()).get();
+
+                if (!approvedSnap.exists) {
+                    listEl.innerHTML = renderComingSoon({
+                        watermark: 'SOON',
+                        eyebrow: 'Pending Approval',
+                        title: "You're almost in.",
+                        sub: 'Request a live session from the ASVAB Prep page. Once Meisha approves your request, the live session calendar unlocks right here.'
+                    });
+                    return;
+                }
+
+                const snap = await db.collection('liveSessions').orderBy('dateTime', 'asc').get();
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                if (items.length === 0) {
+                    listEl.innerHTML = calendarCardHtml() + renderComingSoon({
+                        watermark: 'SOON',
+                        eyebrow: 'Live Sessions',
+                        title: 'No bookable sessions posted yet.',
+                        sub: 'Check the calendar above for availability - reservable sessions will appear here soon.'
+                    });
+                    return;
+                }
+
+                listEl.innerHTML = calendarCardHtml() + '<div id="sessionCardsWrap">' + items.map(item => {
+                    const dt = item.dateTime ? new Date(item.dateTime) : null;
+                    const dtLabel = dt ? dt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+                    const full = (item.spotsTaken || 0) >= (item.spotsTotal || 0);
+                    return `
+                        <div class="session-card" data-session="${item.id}" data-total="${item.spotsTotal || 0}" data-taken="${item.spotsTaken || 0}">
+                            <div class="session-info">
+                                <h3>${item.title}</h3>
+                                <div class="session-datetime">${dtLabel}</div>
+                                <div class="session-desc">${item.description || ''}</div>
+                                <div class="session-spots">${(item.spotsTaken || 0)} / ${(item.spotsTotal || 0)} spots reserved</div>
+                            </div>
+                            <button class="session-reserve-btn" ${full ? 'disabled' : ''}>${full ? 'Full' : 'Reserve My Spot'}</button>
+                        </div>
+                    `;
+                }).join('') + '</div>';
+
+                // Check which sessions this member already reserved
+                for (const item of items) {
+                    const resDoc = await db.collection('sessionReservations').doc(`${item.id}_${uid}`).get();
+                    if (resDoc.exists) {
+                        const card = listEl.querySelector(`[data-session="${item.id}"] .session-reserve-btn`);
+                        if (card) {
+                            card.textContent = "You're In!";
+                            card.disabled = true;
+                            card.classList.add('reserved');
+                        }
+                    }
+                }
+
+                listEl.querySelectorAll('.session-reserve-btn:not(:disabled)').forEach(btn => {
+                    btn.addEventListener('click', () => reserveSpot(btn, uid));
+                });
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = '<div class="portal-empty">Could not load live sessions.</div>';
+            }
+        }
+
+        async function reserveSpot(btn, uid) {
+            const card = btn.closest('.session-card');
+            const sessionId = card.dataset.session;
+            const sessionRef = db.collection('liveSessions').doc(sessionId);
+            const reservationRef = db.collection('sessionReservations').doc(`${sessionId}_${uid}`);
+
+            btn.disabled = true;
+            btn.textContent = 'Reserving…';
+
+            try {
+                await db.runTransaction(async (tx) => {
+                    const sessionSnap = await tx.get(sessionRef);
+                    if (!sessionSnap.exists) throw new Error('Session no longer exists');
+                    const data = sessionSnap.data();
+                    if ((data.spotsTaken || 0) >= (data.spotsTotal || 0)) throw new Error('Session is full');
+
+                    tx.update(sessionRef, { spotsTaken: (data.spotsTaken || 0) + 1 });
+                    tx.set(reservationRef, {
+                        sessionId: sessionId,
+                        uid: uid,
+                        email: auth.currentUser.email,
+                        reservedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                });
+
+                btn.textContent = "You're In!";
+                btn.classList.add('reserved');
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'Could not reserve a spot. It may have just filled up.');
+                btn.disabled = false;
+                btn.textContent = 'Reserve My Spot';
+            }
+        }
+    </script>
+
+    <!-- Navigation JS -->
+    <script src="main.js" defer></script>
+</body>
+</html>

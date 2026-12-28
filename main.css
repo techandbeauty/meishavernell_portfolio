@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap');
+/* ============================================
+   MAIN.CSS - Global Styles for meishavernell.com
+   ============================================ */
+
+:root {
+    --black: #000;
+    --dark: #0a0a0a;
+    --dark-gray: #1a1a1a;
+    --mid-gray: #2a2a2a;
+    --light-gray: #888;
+    --white: #fff;
+    --gold: #c9a962;
+    --paper: #f5f1e8;
+
+    /* ===== MEISHA VERNELL BRAND PALETTE (change colors here only) ===== */
+    --mv-onyx: #0a0a0a;      /* backgrounds */
+    --mv-champagne: #c9a962; /* primary accent: lines, buttons, labels */
+    --mv-ivory: #f5f1e8;     /* light text / light panels */
+    --mv-blush: #e8c9c4;     /* soft accent: tags, hovers, highlights */
+    --mv-ember: #e0873a;     /* Nexora / Games only */
+    --mv-smoke: #888;        /* secondary text */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--sans);
+    font-weight: 300;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+    transition: background 0.3s ease;
+}
+
+.nav.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.15rem;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(201, 169, 98, 0.3);
+    touch-action: manipulation;
+}
+
+.nav-link:active {
+    color: var(--gold);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-star {
+    font-size: 1.2rem;
+    color: var(--gold);
+    padding: 0 20px;
+    transition: transform 0.3s ease;
+}
+
+.nav-star::after {
+    display: none;
+}
+
+.nav-star:hover {
+    transform: scale(1.2);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 1px;
+    background: var(--white);
+    transition: all 0.3s ease;
+}
+
+.nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.nav-overlay.active {
+    display: block;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .nav {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 300px;
+        height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.98);
+        gap: 30px;
+        transition: right 0.3s ease;
+        z-index: 1001;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links .nav-link {
+        padding: 15px 30px;
+        display: block;
+        width: 100%;
+        text-align: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(201, 169, 98, 0.3);
+        touch-action: manipulation;
+        user-select: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+        position: absolute;
+        right: 20px;
+    }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--dark-gray);
+    margin-top: 60px;
+}
+
+.footer-text {
+    font-size: 0.65rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.1rem;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Noise Texture (Optional) */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ===== Site footer (artist-site style: nav row, socials, legal) ===== */
+.site-footer { text-align: center; padding: 56px 24px 40px; border-top: 1px solid var(--dark-gray); margin-top: 60px; }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin-bottom: 26px; }
+.footer-nav a, .footer-legal a { color: var(--white); text-decoration: none; font-size: .62rem; letter-spacing: .22rem; text-transform: uppercase; transition: color .3s ease; }
+.footer-nav a:hover, .footer-legal a:hover { color: var(--gold); }
+.footer-social { display: flex; justify-content: center; gap: 22px; margin-bottom: 26px; }
+.footer-social a { color: var(--light-gray); display: inline-flex; transition: color .3s ease; }
+.footer-social a:hover { color: var(--gold); }
+.footer-social svg { width: 18px; height: 18px; }
+.footer-legal { font-size: .58rem; letter-spacing: .15rem; color: #666; text-transform: uppercase; }
+.footer-legal span { margin: 0 10px; }
+
+/* ============================================
+   BEYONCÉ-STYLE CHROME: small uppercase monospace nav + footer,
+   plain "MENU" label on mobile, single-row footer
+   ============================================ */
+:root { --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; --sans: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; --mono: var(--sans); }
+.nav-link, .footer-nav a, .footer-legal, .footer-legal a { font-family: var(--mono); font-size: .62rem; letter-spacing: .12rem; }
+.nav-link::after { display: none; }
+.nav-link:hover, .nav-link.active { color: var(--gold); }
+.nav { background: linear-gradient(to bottom, rgba(0,0,0,.55), transparent); padding: 18px 40px; }
+.nav.scrolled { background: rgba(10,10,10,.92); backdrop-filter: none; }
+.nav-links { gap: 56px; }
+.site-footer { border-top: 0; margin-top: 0; padding: 22px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px; text-align: left; }
+.site-footer .footer-nav { order: 1; margin: 0; justify-content: flex-start; gap: 8px 22px; }
+.site-footer .footer-social { order: 2; margin: 0; gap: 16px; }
+.site-footer .footer-legal { order: 3; margin: 0; color: #777; }
+.footer-social svg { width: 14px; height: 14px; }
+@media (max-width: 768px) {
+  .nav-toggle { flex-direction: row; gap: 0; }
+  .nav-toggle span { display: none; }
+  .nav-toggle::before { content: 'MENU'; font-family: var(--mono); font-size: .68rem; letter-spacing: .12rem; color: var(--white); opacity: .8; }
+  .nav-links .nav-link { font-size: .8rem; }
+  .site-footer { flex-direction: column; align-items: center; text-align: center; }
+  .site-footer .footer-nav { justify-content: center; }
+}
+
+/* ---- The Meisha Vernell logo replaces the star ---- */
+.nav-star { padding: 0 30px !important; display: inline-flex; align-items: center; line-height: 0; transform: none !important; }
+.nav-star .mv-logo { height: 58px; width: auto; display: block; transition: opacity .3s, transform .4s; }
+.nav-star:hover .mv-logo { opacity: .8; transform: scale(1.06); }
+.nav-home { display: none; }
+@media (max-width: 768px) {
+  .nav-home { display: block; position: absolute; left: 50%; top: 4px; transform: translateX(-50%); line-height: 0; padding: 6px 14px; z-index: 1002; }
+  .nav-home .mv-logo { height: 46px; width: auto; display: block; }
+}
+.foot-join { background: none; border: 0; cursor: pointer; color: var(--white); font-family: var(--mono); font-size: .62rem; letter-spacing: .12rem; text-transform: uppercase; padding: 0; }
+.foot-join:hover { color: var(--gold); }
+
+/* ---- Footer media (photo/video from Cloudinary on every page) ---- */
+.foot-media { position: relative; overflow: hidden; background: #000; }
+.foot-media img, .foot-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.foot-media video { opacity: 0; transition: opacity .8s; }
+.foot-media video.on { opacity: 1; }
+.foot-media.band { height: 52vh; min-height: 320px; margin-top: 60px; }
+.foot-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), transparent 50%); pointer-events: none; }
+.panel.footer-panel.has-media { position: relative; overflow: hidden; }
+.panel.footer-panel.has-media .foot-media { position: absolute; inset: 0; z-index: 0; margin: 0; }
+.panel.footer-panel.has-media::before { display: none; }
+.panel.footer-panel.has-media .site-footer { position: relative; z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.92), rgba(0,0,0,.5) 70%, transparent); }
+
+/* ---- One slim footer row (does not repeat the top nav) ---- */
+.site-footer { padding: 18px 28px; gap: 10px 28px; }
+.site-footer .footer-nav { gap: 6px 26px; }
+.footer-legal { white-space: nowrap; }
+@media (max-width: 768px) { .footer-legal { white-space: normal; } }
+
+/* ---- Type system: Bodoni Moda (display, fashion-editorial) + Jost (clean geometric UI) ---- */
+body { font-family: var(--sans); font-weight: 300; letter-spacing: .02em; -webkit-font-smoothing: antialiased; }
+body h1, body h2, body h3, body .page-title, body .hero-name, body .intro-logo, body .tc-text h2, body .sh-card h2, body .st-name, body .modal-title, body .app-card b {
+  font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .02em; text-transform: none; line-height: 1.05;
+}
+body .hero-name, body .intro-logo, body .tc-text h2 { text-transform: uppercase; letter-spacing: .14em; font-weight: 400; }
+body .nav-link, body .footer-nav a, body .footer-legal, body .footer-legal a, body .foot-join, body .st-filter button, .st-stat, .st-view, .chip, .eyebrow, .cap, .st-note, .sheet-bar, .link-btn, .scroll-cue, .st-btn {
+  font-family: var(--sans); font-weight: 400; text-transform: uppercase; letter-spacing: .26em;
+}
+.nav-link, .footer-nav a, .footer-legal, .foot-join { font-size: .66rem; }
+em, .accent-italic { font-family: var(--serif); font-style: italic; }
+/* mobile: the logo already sits at the top centre, so keep it out of the menu list */
+@media (max-width: 900px), (hover: none) { .nav-links .nav-star { display: none !important; } }
