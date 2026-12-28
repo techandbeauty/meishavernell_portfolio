@@ -8,7 +8,7 @@ rules_version = '2';
 // practice tests, flashcards, study notes, and live sessions. Everyone
 // else who signs in (portal members) can only read.
 //
-//   const ADMIN_EMAIL = "falkryneyas@gmail.com";
+//   const ADMIN_EMAIL = "youradminemail@example.com";
 //
 // Firestore rules can't use a JS-style constant, so the email is repeated
 // inline in isAdmin() below - just find/replace it there.
@@ -18,7 +18,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return request.auth != null &&
-             request.auth.token.email == "falkryneyas@gmail.com";
+             request.auth.token.email == "youradminemail@example.com";
     }
 
     function isSignedIn() {
@@ -50,19 +50,6 @@ service cloud.firestore {
 
     // Homepage hero slideshow - ordered list, public content.
     match /heroSlides/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Apps and games shown on the Apps / Games pages (added in the admin dashboard).
-    // Public can read only published ones; only admin can write.
-    match /apps/{docId} {
-      allow read: if resource.data.published == true || isAdmin();
-      allow write: if isAdmin();
-    }
-
-    // Home page chapter list (titles, order). Public read, admin write.
-    match /siteConfig/{docId} {
       allow read: if true;
       allow write: if isAdmin();
     }

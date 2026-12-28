@@ -179,7 +179,7 @@ body::after {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--sans);
+    font-family: 'Montserrat', sans-serif;
     font-size: 0.65rem;
     letter-spacing: 0.28rem;
     text-transform: uppercase;
@@ -261,7 +261,7 @@ body::after {
 }
 
 .hero-title {
-    font-family: var(--sans);
+    font-family: 'Cormorant Garamond', serif;
     font-size: clamp(3rem, 8vw, 5rem);
     font-weight: 300;
     letter-spacing: 0.3rem;
@@ -270,7 +270,7 @@ body::after {
 }
 
 .hero-subtitle {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1.1rem;
     letter-spacing: 0.3rem;
     color: var(--gold);
@@ -352,7 +352,7 @@ body::after {
 }
 
 .cta-title {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1.3rem;
     letter-spacing: 0.2rem;
     color: var(--white);
@@ -376,7 +376,7 @@ body::after {
 }
 
 .resource-preview h4 {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 0.9rem;
     letter-spacing: 0.15rem;
     color: var(--gold);
@@ -410,7 +410,7 @@ body::after {
     background: var(--gold);
     color: var(--black);
     border: 1px solid var(--gold);
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1rem;
     letter-spacing: 0.2rem;
     cursor: pointer;
@@ -453,7 +453,7 @@ body::after {
 }
 
 .section-title {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1.3rem;
     letter-spacing: 0.2rem;
     color: var(--gold);
@@ -476,7 +476,7 @@ body::after {
     background: transparent;
     border: 1px solid var(--mid-gray);
     color: var(--light-gray);
-    font-family: var(--sans);
+    font-family: 'Montserrat', sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.15rem;
     text-transform: uppercase;
@@ -517,7 +517,7 @@ body::after {
 }
 
 .material-title {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1.1rem;
     letter-spacing: 0.15rem;
     color: var(--white);
@@ -619,7 +619,7 @@ body::after {
 }
 
 .modal-title {
-    font-family: var(--sans);
+    font-family: 'Cormorant Garamond', serif;
     font-size: 2rem;
     font-weight: 300;
     margin-bottom: 30px;
@@ -651,7 +651,7 @@ body::after {
     background: var(--black);
     border: 1px solid var(--mid-gray);
     color: var(--white);
-    font-family: var(--sans);
+    font-family: 'Montserrat', sans-serif;
     font-size: 0.9rem;
     transition: border-color 0.3s ease;
 }
@@ -710,7 +710,7 @@ body::after {
     background: var(--gold);
     color: var(--black);
     border: 1px solid var(--gold);
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1rem;
     letter-spacing: 0.2rem;
     cursor: pointer;
@@ -745,7 +745,7 @@ body::after {
 }
 
 .success-state h3 {
-    font-family: var(--sans);
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 1.5rem;
     letter-spacing: 0.2rem;
     color: var(--white);
