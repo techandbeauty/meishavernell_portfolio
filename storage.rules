@@ -17,7 +17,7 @@ service firebase.storage {
 
     function isAdmin() {
       return request.auth != null &&
-             request.auth.token.email == "youradminemail@example.com";
+             request.auth.token.email == "falkryneyas@gmail.com";
     }
 
     // Public site content - anyone can view, only admin can upload/delete.

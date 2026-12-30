@@ -191,7 +191,7 @@ body.theme-village {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-size: 0.65rem;
     letter-spacing: 0.28rem;
     text-transform: uppercase;
@@ -257,7 +257,7 @@ body.theme-village {
 .portal-hero h1 {
     position: relative;
     z-index: 1;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--sans);
     font-size: clamp(2.5rem, 8vw, 4.5rem);
     letter-spacing: 0.08em;
     color: var(--white);
@@ -314,7 +314,7 @@ body.theme-village {
 }
 
 .portal-card h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.6rem;
     color: var(--white);
     margin-bottom: 12px;
@@ -333,7 +333,7 @@ body.theme-village {
     background: var(--dark-gray);
     border: 1px solid var(--mid-gray);
     color: var(--white);
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-size: 0.85rem;
     border-radius: 3px;
     margin-bottom: 14px;
@@ -350,7 +350,7 @@ body.theme-village {
     background: var(--gold);
     color: var(--black);
     border: none;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1rem;
@@ -483,7 +483,7 @@ body.theme-village {
 }
 
 .portal-sidebar-top h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.4rem;
     color: var(--white);
 }
@@ -521,7 +521,7 @@ body.theme-village {
     border-left: 2px solid transparent;
     color: var(--light-gray);
     padding: 10px 12px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-size: 0.78rem;
     letter-spacing: 0.02rem;
     cursor: pointer;
@@ -597,7 +597,7 @@ body.theme-village {
         background: var(--dark);
         border: 1px solid var(--mid-gray);
         color: var(--white);
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--sans);
         font-size: 0.8rem;
         border-radius: 3px;
         margin-bottom: 28px;
@@ -658,7 +658,7 @@ body.theme-village {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: var(--sans);
     font-size: clamp(3rem, 12vw, 6rem);
     letter-spacing: 0.15rem;
     color: var(--dark-gray);
@@ -682,7 +682,7 @@ body.theme-village {
 }
 
 .portal-coming-soon-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-style: italic;
     font-size: 1.3rem;
     color: var(--white);
@@ -715,7 +715,7 @@ body.theme-village {
 }
 
 .portal-calendar-card-header h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.1rem;
     color: var(--white);
     margin-bottom: 4px;
@@ -886,7 +886,7 @@ body.theme-village {
 }
 
 .note-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.2rem;
     color: var(--white);
     margin-bottom: 6px;
@@ -942,7 +942,7 @@ body.theme-village {
 }
 
 .session-info h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.15rem;
     color: var(--white);
     margin-bottom: 6px;
@@ -1078,7 +1078,7 @@ body.theme-village {
     background: var(--dark-gray);
     border: 1px solid var(--mid-gray);
     color: var(--white);
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-size: 0.82rem;
     border-radius: 3px;
 }
@@ -1106,7 +1106,7 @@ body.theme-village {
 }
 
 .portal-donate-card h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--sans);
     font-size: 1.5rem;
     color: var(--white);
     margin-bottom: 14px;

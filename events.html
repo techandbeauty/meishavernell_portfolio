@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | MEISHA VERNELL</title>
+    <link rel="icon" href="brand/mv-logo.png" type="image/png">
+    <meta name="description" content="Charity events, app and game launches, and classes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="hscroll.css">
+    <style>
+        .ev-date { font-family: var(--sans); font-size:1.2rem; letter-spacing:.3rem; color:var(--gold); }
+        .ev-place { color:#999; font-size:.75rem; letter-spacing:.1rem; margin-bottom:1.2rem; }
+    </style>
+</head>
+<body class="page-events">
+    <nav class="nav" id="nav">
+        <div class="nav-links" id="navLinks">
+            <a href="connect.html" class="nav-link" role="link" tabindex="0">Connect with Mei</a>
+            <a href="gallery-firestore.html" class="nav-link" role="link" tabindex="0">The Lookbook</a>
+        </div>
+
+        <a href="index.html" class="nav-home" aria-label="Home"><img src="brand/mv-logo.png" alt="Meisha Vernell, home" class="mv-logo"></a>
+
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="noise"></div>
+
+    <main class="home" id="home">
+      <div class="h-stage" id="stage">
+        <div class="h-track" id="track">
+
+            <section class="panel text wide">
+                <span class="eyebrow">Come through</span>
+                <h1 class="page-title">Events.</h1>
+                <p>Charity events, launch parties and classes. Dates are posted here first, and village members get invited early.</p>
+                <div class="btn-row"><a class="link-btn solid" href="index.html?join=1">GET INVITES</a><a class="link-btn" href="connect.html">BOOK ME FOR YOURS</a></div>
+            </section>
+
+            <span id="eventsAnchor" style="display:none"></span>
+
+            <section class="panel photo reveal"><img src="photos/p6.jpg" alt="Meisha Vernell"></section>
+
+            <section class="panel text reveal">
+                <span class="eyebrow">Giving back</span>
+                <h2>Charity<br>events</h2>
+                <p>Community and charity events I host or join. Dates and ways to help are posted here.</p>
+            </section>
+
+            <section class="panel text reveal">
+                <span class="eyebrow">First look</span>
+                <h2>App &amp; game<br>launches</h2>
+                <p>Launch events for new apps and games: demos, first looks and giveaways.</p>
+            </section>
+
+            <section class="panel text reveal">
+                <span class="eyebrow">Learn with me</span>
+                <h2>Classes &amp;<br>workshops</h2>
+                <p>Beginner-friendly sessions on coding, building apps and using technology with confidence.</p>
+                <div class="btn-row"><a class="link-btn solid" href="index.html?join=1">NOTIFY ME</a></div>
+            </section>
+
+            <section class="panel footer-panel">
+                <footer class="footer site-footer">
+        <nav class="footer-nav" aria-label="Footer">
+            <a href="index.html?join=1">Join</a><a href="connect.html">Contact</a><a href="privacy-policy.html">Privacy</a>
+        </nav>
+        <div class="footer-social">
+            <a href="https://instagram.com/meisha_vernell" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://www.facebook.com/meishavernell" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://www.tiktok.com/@meisha.vernell" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+        </div>
+        <p class="footer-legal"><a href="admin/" class="admin-key" rel="nofollow" aria-label="©">©</a> <span id="yr" data-yr></span> MEISHA VERNELL<span>·</span>S&amp;J CAPITAL GROUP</p>
+    </footer>
+            </section>
+
+        </div>
+      </div>
+    </main>
+
+    <div class="h-progress"><i id="bar"></i></div>
+    <script src="main.js" defer></script>
+    <script src="hscroll.js"></script>
+    <script>
+    /* =====================================================
+       YOUR EVENTS - add one line per event. Past events hide automatically.
+       type : 'Charity' | 'Launch' | 'Class'
+       date : 'YYYY-MM-DD'
+       link : sign-up / details page ('' if none)
+       Example:
+       { type:'Charity', title:'Back-to-School Drive', date:'2027-08-01', place:'Norfolk, VA', link:'' },
+       ===================================================== */
+    const EVENTS = [
+    ];
+    /* ===================================================== */
+    const today = new Date().toISOString().slice(0, 10);
+    const anchor = document.getElementById('eventsAnchor');
+    EVENTS.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => {
+        const s = document.createElement('section');
+        s.className = 'panel text reveal';
+        const d = new Date(e.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+        s.innerHTML = `<span class="eyebrow">${e.type}</span><div class="ev-date">${d}</div><h2>${e.title}</h2>
+            <div class="ev-place">${e.place || ''}</div>
+            ${e.link ? `<div class="btn-row"><a class="link-btn solid" href="${e.link}" target="_blank" rel="noopener">DETAILS &amp; RSVP</a></div>` : ''}`;
+        anchor.parentNode.insertBefore(s, anchor); HS.watch(s);
+    });
+    HS.measure();
+    </script>
+</body>
+</html>

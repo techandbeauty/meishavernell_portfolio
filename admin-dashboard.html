@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
     <title>Admin Dashboard | MEISHA VERNELL</title>
     
     <!-- Fonts -->
@@ -621,6 +623,8 @@
         <div class="dashboard-tabs">
             <button class="tab-btn active" data-tab="gallery">Gallery</button>
             <button class="tab-btn" data-tab="sitephotos">Site Photos</button>
+            <button class="tab-btn" data-tab="chapters">Home Chapters</button>
+            <button class="tab-btn" data-tab="apps">Apps &amp; Games</button>
             <button class="tab-btn" data-tab="practice">Practice Tests</button>
             <button class="tab-btn" data-tab="flashcards">Flashcards</button>
             <button class="tab-btn" data-tab="notes">Study Notes</button>
@@ -632,6 +636,8 @@
         <select class="mobile-tab-select" id="mobileTabSelect">
             <option value="gallery">Gallery</option>
             <option value="sitephotos">Site Photos</option>
+            <option value="chapters">Home Chapters</option>
+            <option value="apps">Apps &amp; Games</option>
             <option value="practice">Practice Tests</option>
             <option value="flashcards">Flashcards</option>
             <option value="notes">Study Notes</option>
@@ -722,8 +728,15 @@
                         <div class="form-group">
                             <label for="siteMediaDestination">Where should this go?</label>
                             <select id="siteMediaDestination" required>
-                                <option value="hero-slide">Homepage - Hero Slideshow (adds a slide)</option>
+                                <option value="hero-slide">LookBook - The Gallery (adds a photo or video)</option>
                                 <option value="intro-video">Homepage - Intro Video</option>
+                                <option value="home-photo-1">Homepage - Spot 1 (after The Vision)</option>
+                                <option value="home-photo-2">Homepage - Spot 2 (after Back to Class)</option>
+                                <option value="home-photo-3">Homepage - Spot 3 (after Back to Class)</option>
+                                <option value="home-photo-4">Homepage - Spot 4 (after The Year Ahead)</option>
+                                <option value="home-photo-5">Homepage - Spot 5 (after The Year Ahead)</option>
+                                <option value="home-photo-6">Homepage - Spot 6 (after The Next Chapter)</option>
+                                <option value="home-photo-7">Homepage - Spot 7 (after The Next Chapter)</option>
                                 <option value="about-creator">About Page - "The Creator" photo</option>
                                 <option value="about-engineer">About Page - "The Engineer" photo</option>
                                 <option value="apps-praxis">Apps Page - Praxis icon</option>
@@ -784,6 +797,111 @@
                     Hidden from your live site. Tap "Restore" to bring one back.
                 </p>
                 <div id="hiddenMediaItems"></div>
+            </div>
+        </div>
+
+        <!-- Apps & Games Tab -->
+        <!-- Home Chapters Tab -->
+        <div class="tab-content" id="chapters-tab">
+            <div class="content-section">
+                <h2 class="section-title">Home Chapters</h2>
+                <p style="color: var(--light-gray); font-size: 0.8rem; margin-bottom: 18px; line-height: 1.7;">
+                    Each chapter is a black title card on the home page, followed by its photos and videos. Rename a chapter, reorder, add or remove them, then press SAVE.
+                    Anything you upload to a chapter below always stays under that chapter, even after you rename it.
+                </p>
+                <div class="status-message" id="chStatus"></div>
+                <div id="chList"></div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                    <button type="button" class="upload-btn" id="chAdd" style="width:auto;padding:12px 22px;">+ ADD CHAPTER</button>
+                    <button type="button" class="upload-btn" id="chSave" style="width:auto;padding:12px 22px;">SAVE CHAPTERS</button>
+                </div>
+            </div>
+            <div class="content-section">
+                <h2 class="section-title">Add photos and videos to a chapter</h2>
+                <form class="upload-form" id="chUploadForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="chSelect">Chapter</label><select id="chSelect"></select></div>
+                        <div class="form-group"><label for="chFiles">Photos and videos (pick as many as you like)</label><input type="file" id="chFiles" accept="image/*,video/*" multiple></div>
+                    </div>
+                    <button type="submit" class="upload-btn" id="chUploadBtn">UPLOAD TO THIS CHAPTER</button>
+                </form>
+                <h3 style="margin:26px 0 10px;color:var(--white);font-size:.8rem;letter-spacing:.2rem;">IN THIS CHAPTER</h3>
+                <div id="chMedia" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;"></div>
+            </div>
+        </div>
+
+        <!-- Apps Tab -->
+        <div class="tab-content" id="apps-tab">
+            <div class="content-section">
+                <h2 class="section-title">Link or update one of the built-in projects</h2>
+                <p style="color: var(--light-gray); font-size: 0.8rem; margin-bottom: 14px; line-height: 1.7;">MARC, Praxis, OnBase, Digital Resume and Nexora are already on the Studio page. Use this when one gets an App Store link, a landing page or a new stage.</p>
+                <div class="status-message" id="builtinStatus"></div>
+                <form class="upload-form" id="builtinForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="builtinSel">Project</label><select id="builtinSel"><option value="marc|ai|MARC">MARC</option><option value="praxis|app|PRAXIS">PRAXIS</option><option value="onbase|app|ONBASE">ONBASE</option><option value="digital-resume|app|DIGITAL RESUME">DIGITAL RESUME</option><option value="nexora|game|NEXORA">NEXORA</option></select></div>
+                        <div class="form-group"><label for="builtinStage">Stage</label><select id="builtinStage"><option>In development</option><option>Beta</option><option>Coming soon</option><option>Live</option></select></div>
+                    </div>
+                    <div class="form-row full"><div class="form-group"><label for="builtinUrl">Link (App Store page or its own landing page; leave empty for none)</label><input type="url" id="builtinUrl" placeholder="https://"></div></div>
+                    <button type="submit" class="upload-btn">SAVE</button>
+                </form>
+            </div>
+            <div class="content-section">
+                <h2 class="section-title">Photos and videos for an app's sheet</h2>
+                <p style="color: var(--light-gray); font-size: 0.8rem; margin-bottom: 14px; line-height: 1.7;">When someone clicks an app or game on the Studio page, a full-screen sheet slides up and scrolls through these, in the order you upload them.</p>
+                <div class="status-message" id="appMediaStatus"></div>
+                <form class="upload-form" id="appMediaForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="appMediaSelect">App or game</label><select id="appMediaSelect"><option value="marc">MARC</option><option value="praxis">PRAXIS</option><option value="onbase">ONBASE</option><option value="digital-resume">DIGITAL RESUME</option><option value="nexora">NEXORA</option></select></div>
+                        <div class="form-group"><label for="appMediaFiles">Photos and videos</label><input type="file" id="appMediaFiles" accept="image/*,video/*" multiple></div>
+                    </div>
+                    <button type="submit" class="upload-btn" id="appMediaBtn">UPLOAD</button>
+                </form>
+            </div>
+            <div class="content-section">
+                <h2 class="section-title">Add an App or Game</h2>
+                <p style="color: var(--light-gray); font-size: 0.8rem; margin-bottom: 18px; line-height: 1.7;">
+                    Add one when it reaches the stage you want to show. It appears on the Studio page right away.
+                    Upload a poster (portrait 3:4, about 1200 x 1600). Each app also gets its own full-screen sheet on the Studio page: add its photos and videos with the box below.
+                </p>
+                <form class="upload-form" id="appForm">
+                    <div class="status-message" id="appStatus"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="appType">Goes on</label>
+                            <select id="appType"><option value="app">App</option><option value="game">Game</option><option value="ai">AI</option></select></div>
+                        <div class="form-group"><label for="appStatusSel">Stage</label>
+                            <select id="appStatusSel"><option>In development</option><option>Beta</option><option>Coming soon</option><option>Live</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="appName">Name</label><input type="text" id="appName" required></div>
+                        <div class="form-group"><label for="appTagline">Short tagline</label><input type="text" id="appTagline" placeholder="e.g. Study smarter"></div>
+                    </div>
+                    <div class="form-row full"><div class="form-group"><label for="appAbout">What it does (1-2 sentences)</label><textarea id="appAbout"></textarea></div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="appPlatforms">Platforms (comma separated)</label><input type="text" id="appPlatforms" placeholder="iPhone, Android, Web"></div>
+                        <div class="form-group"><label for="appUrl">Link (its own website or App Store page; leave empty until it exists)</label><input type="url" id="appUrl" placeholder="https://"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="appOrder">Order (1 shows first)</label><input type="number" id="appOrder" value="10" min="1"></div>
+                        <div class="form-group"><label>&nbsp;</label>
+                            <label style="text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--white)"><input type="checkbox" id="appPosterText" checked> The poster already has the name on it</label></div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group"><label>Poster image</label>
+                            <div class="file-input-wrapper">
+                                <label class="file-input-label" for="appPoster"><div>📷 Click to upload the poster</div><div class="file-name" id="appPosterName"></div></label>
+                                <input type="file" id="appPoster" accept="image/*">
+                            </div></div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn" id="appSaveBtn">PUBLISH</button>
+                        <button type="reset" class="btn secondary">CLEAR</button>
+                    </div>
+                </form>
+            </div>
+            <div class="content-section">
+                <h2 class="section-title">On the Site</h2>
+                <div class="loading" id="appsLoading">Loading...</div>
+                <div id="appItems"></div>
             </div>
         </div>
 
@@ -1052,20 +1170,29 @@
         const logoutBtn = document.getElementById('logoutBtn');
 
         // Check if user is logged in on page load
+        // Only this account may open the dashboard. Firestore and Storage rules enforce the same email,
+        // so even someone who copies this page can't change anything.
+        const ADMIN_EMAIL = 'falkryneyas@gmail.com';
+        const isAdmin = u => !!u && String(u.email || '').toLowerCase() === ADMIN_EMAIL;
+        let dashboardShown = false;
         firebase.auth().onAuthStateChanged(user => {
-            if (user) {
+            if (isAdmin(user)) {
                 showDashboard();
             } else {
+                if (user) firebase.auth().signOut();   // signed in, but not the admin (for example a portal member)
                 showLogin();
             }
         });
 
         function showLogin() {
+            dashboardShown = false;
             loginContainer.style.display = 'flex';
             dashboardContainer.style.display = 'none';
         }
 
         function showDashboard() {
+            if (!isAdmin(firebase.auth().currentUser) || dashboardShown) return;
+            dashboardShown = true;
             loginContainer.style.display = 'none';
             dashboardContainer.style.display = 'block';
             loadGalleryCategories().then(loadGalleryPhotos);
@@ -1075,6 +1202,8 @@
                 loadFlashcards();
                 loadNotes();
             });
+            loadApps();
+            loadChapters();
             loadSessions();
             loadSessionRequests();
             loadDmThreadList();
@@ -1091,10 +1220,15 @@
             loginError.style.display = 'none';
 
             try {
-                await firebase.auth().signInWithEmailAndPassword(email, password);
+                await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);   // signed out when the browser closes
+                const cred = await firebase.auth().signInWithEmailAndPassword(email, password);
+                if (!isAdmin(cred.user)) { await firebase.auth().signOut(); throw new Error('denied'); }
                 showDashboard();
             } catch (error) {
-                loginError.textContent = error.message;
+                // one vague message, so the page never tells a stranger which part was wrong
+                loginError.textContent = error && error.code === 'auth/too-many-requests'
+                    ? 'Too many attempts. Please wait a few minutes and try again.'
+                    : 'That sign-in did not work.';
                 loginError.style.display = 'block';
                 loginBtn.disabled = false;
                 loginBtn.textContent = 'LOGIN';
@@ -1395,8 +1529,15 @@
         const CLOUDINARY_UPLOAD_PRESET = 'mv-site-uploads';
 
         const SITE_DESTINATIONS = {
-            'hero-slide':     { label: 'Hero Slideshow',           tag: 'mv-gallery',        resourceType: 'auto' },
+            'hero-slide':     { label: 'LookBook - The Gallery',   tag: 'mv-gallery',        resourceType: 'auto' },
             'intro-video':    { label: 'Homepage Intro Video',     tag: 'mv-intro',          resourceType: 'video', publicId: 'mv-intro-video' },
+            'home-photo-1':   { label: 'Homepage Spot 1 (after The Vision)',        tag: 'mv-home-1', resourceType: 'auto', publicId: 'mv-home-1' },
+            'home-photo-2':   { label: 'Homepage Spot 2 (after Back to Class)',     tag: 'mv-home-2', resourceType: 'auto', publicId: 'mv-home-2' },
+            'home-photo-3':   { label: 'Homepage Spot 3 (after Back to Class)',     tag: 'mv-home-3', resourceType: 'auto', publicId: 'mv-home-3' },
+            'home-photo-4':   { label: 'Homepage Spot 4 (after The Year Ahead)',    tag: 'mv-home-4', resourceType: 'auto', publicId: 'mv-home-4' },
+            'home-photo-5':   { label: 'Homepage Spot 5 (after The Year Ahead)',    tag: 'mv-home-5', resourceType: 'auto', publicId: 'mv-home-5' },
+            'home-photo-6':   { label: 'Homepage Spot 6 (after The Next Chapter)',  tag: 'mv-home-6', resourceType: 'auto', publicId: 'mv-home-6' },
+            'home-photo-7':   { label: 'Homepage Spot 7 (after The Next Chapter)',  tag: 'mv-home-7', resourceType: 'auto', publicId: 'mv-home-7' },
             'about-creator':  { label: 'About - The Creator',      tag: 'mv-about-creator',  resourceType: 'image', publicId: 'mv-about-creator' },
             'about-engineer': { label: 'About - The Engineer',     tag: 'mv-about-engineer', resourceType: 'image', publicId: 'mv-about-engineer' },
             'apps-praxis':    { label: 'Apps - Praxis icon',       tag: 'mv-app-praxis',     resourceType: 'image', publicId: 'mv-app-praxis' },
@@ -2204,6 +2345,133 @@
         }
 
         // ============================================
+        // APPS & GAMES (Apps page + Games page)
+        // ============================================
+        document.getElementById('appPoster').addEventListener('change', (e) => {
+            document.getElementById('appPosterName').textContent = e.target.files[0]?.name || '';
+        });
+
+        document.getElementById('appForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('appSaveBtn');
+            btn.disabled = true; btn.textContent = 'PUBLISHING...';
+            try {
+                const name = document.getElementById('appName').value.trim();
+                const file = document.getElementById('appPoster').files[0];
+                let posterUrl = '';
+                if (file) {
+                    const fd = new FormData();
+                    fd.append('file', file);
+                    fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                    fd.append('tags', 'mv-app-poster');
+                    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                    fd.append('public_id', `app-${slug}-${Date.now()}`);
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || 'Poster upload failed');
+                    posterUrl = data.secure_url.replace('/upload/', '/upload/c_limit,w_1200,q_auto,f_auto/');
+                }
+                await firebase.firestore().collection('apps').add({
+                    type: document.getElementById('appType').value,
+                    status: document.getElementById('appStatusSel').value,
+                    name,
+                    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                    tagline: document.getElementById('appTagline').value.trim(),
+                    about: document.getElementById('appAbout').value.trim(),
+                    platforms: document.getElementById('appPlatforms').value.split(',').map(s => s.trim()).filter(Boolean),
+                    url: document.getElementById('appUrl').value.trim(),
+                    order: parseInt(document.getElementById('appOrder').value, 10) || 10,
+                    poster: posterUrl,
+                    posterHasText: document.getElementById('appPosterText').checked,
+                    published: true,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                showStatus('appStatus', '✓ Published! It is live on the site.', 'success');
+                document.getElementById('appForm').reset();
+                document.getElementById('appPosterName').textContent = '';
+                loadApps();
+            } catch (error) {
+                showStatus('appStatus', `Error: ${error.message}`, 'error');
+            }
+            btn.disabled = false; btn.textContent = 'PUBLISH';
+        });
+
+
+        document.getElementById('appMediaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const files = [...document.getElementById('appMediaFiles').files]; const slug = document.getElementById('appMediaSelect').value;
+            const btn = document.getElementById('appMediaBtn'); if (!files.length) { showStatus('appMediaStatus', 'Choose at least one file', 'error'); return; }
+            btn.disabled = true; let done = 0;
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    btn.textContent = `UPLOADING ${i + 1} OF ${files.length}...`;
+                    const fd = new FormData(); fd.append('file', files[i]); fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                    fd.append('tags', 'mv-app-' + slug); fd.append('public_id', `mv-app-${slug}-${Date.now()}-${i}`);
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: 'POST', body: fd });
+                    const data = await res.json(); if (!res.ok) throw new Error(data.error?.message || 'Upload failed'); done++;
+                }
+                showStatus('appMediaStatus', `✓ ${done} added`, 'success'); document.getElementById('appMediaForm').reset();
+            } catch (err) { showStatus('appMediaStatus', `Error after ${done}: ${err.message}`, 'error'); }
+            btn.disabled = false; btn.textContent = 'UPLOAD';
+        });
+
+        async function loadApps() {
+            const container = document.getElementById('appItems');
+            const loading = document.getElementById('appsLoading');
+            try {
+                const snap = await firebase.firestore().collection('apps').get();
+                loading.style.display = 'none';
+                if (snap.empty) { container.innerHTML = '<p style="text-align:center;color:var(--light-gray);">Nothing yet. Add your first one above.</p>'; return; }
+                const docs = snap.docs.sort((a, b) => (a.data().order || 0) - (b.data().order || 0));
+                (function () { const s = document.getElementById('appMediaSelect'); s.innerHTML = '<option value="nexora">NEXORA</option>'; docs.forEach(d => { const a = d.data(); const sl = a.slug || (a.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (sl && !['marc','praxis','onbase','digital-resume','nexora'].includes(sl)) { const o = document.createElement('option'); o.value = sl; o.textContent = a.name; s.appendChild(o); } }); })();
+                container.innerHTML = docs.map(doc => {
+                    const a = doc.data();
+                    const stages = ['In development', 'Beta', 'Coming soon', 'Live'].map(s => `<option ${s === a.status ? 'selected' : ''}>${s}</option>`).join('');
+                    return `
+                    <div style="background:var(--dark-gray);border:1px solid var(--mid-gray);padding:18px;margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+                        ${a.poster ? `<img src="${escapeHtmlAdmin(a.poster)}" alt="" style="width:80px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--mid-gray);">` : ''}
+                        <div style="flex:1;min-width:220px;">
+                            <h3 style="color:var(--white);margin-bottom:4px;">${escapeHtmlAdmin(a.name)} <span style="font-size:.65rem;color:var(--gold);letter-spacing:.15rem;">${a.type === 'game' ? 'GAME' : 'APP'}${a.published ? '' : ' · HIDDEN'}</span></h3>
+                            <p style="color:var(--light-gray);font-size:.8rem;margin-bottom:10px;">${escapeHtmlAdmin(a.tagline)}</p>
+                            <select onchange="setAppStage('${doc.id}', this.value)" style="background:var(--dark);color:var(--white);border:1px solid var(--mid-gray);padding:8px;margin-right:8px;">${stages}</select>
+                            <button onclick="toggleAppPublished('${doc.id}', ${a.published ? 'false' : 'true'})" style="background:transparent;border:1px solid var(--mid-gray);color:var(--white);padding:8px 14px;cursor:pointer;font-size:.7rem;">${a.published ? 'HIDE' : 'SHOW'}</button>
+                            <button onclick="setAppUrl('${doc.id}')" style="background:transparent;border:1px solid var(--mid-gray);color:var(--white);padding:8px 14px;cursor:pointer;font-size:.7rem;margin-right:8px;">SET LINK</button>
+                            <button onclick="deleteApp('${doc.id}')" style="background:transparent;border:1px solid var(--mid-gray);color:#fca5a5;padding:8px 14px;cursor:pointer;font-size:.7rem;">DELETE</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                loading.innerHTML = `<p style="color:#fca5a5;">Error loading: ${error.message}</p>`;
+            }
+        }
+
+        document.getElementById('builtinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const [slug, type, name] = document.getElementById('builtinSel').value.split('|');
+            try {
+                await firebase.firestore().collection('apps').doc('builtin-' + slug).set({
+                    slug, type, name, status: document.getElementById('builtinStage').value,
+                    url: document.getElementById('builtinUrl').value.trim(), published: true,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                showStatus('builtinStatus', '✓ Saved. The Studio page shows it right away.', 'success'); loadApps();
+            } catch (err) { showStatus('builtinStatus', 'Error: ' + err.message, 'error'); }
+        });
+        async function setAppUrl(id) {
+            const snap = await firebase.firestore().collection('apps').doc(id).get();
+            const u = prompt('Paste the App Store link or the landing page (leave empty to remove):', (snap.data() || {}).url || '');
+            if (u === null) return;
+            await firebase.firestore().collection('apps').doc(id).update({ url: u.trim() });
+            showStatus('appStatus', '✓ Link saved', 'success'); loadApps();
+        }
+        async function setAppStage(id, stage) { await firebase.firestore().collection('apps').doc(id).update({ status: stage }); showStatus('appStatus', '✓ Stage updated', 'success'); }
+        async function toggleAppPublished(id, val) { await firebase.firestore().collection('apps').doc(id).update({ published: val }); loadApps(); }
+        async function deleteApp(id) {
+            if (!confirm('Delete this from the site? (The poster stays in Cloudinary.)')) return;
+            await firebase.firestore().collection('apps').doc(id).delete(); loadApps();
+        }
+
+        // ============================================
         // MESSAGES (Portal DMs)
         // ============================================
         let activeDmUid = null;
@@ -2310,6 +2578,110 @@
         // ============================================
         // UTILITIES
         // ============================================
+
+        // ============================================
+        // HOME CHAPTERS (title cards + their photos/videos)
+        // ============================================
+        const DEFAULT_CHAPTERS = [
+            { id: 'ch1', title: 'IDEAS BECOME\nEXPERIENCES', note: 'THE BUILD', tag: 'mv-ch-1' },
+            { id: 'ch2', title: 'NEXORA', note: 'A NARRATIVE GAME · IN DEVELOPMENT', tag: 'mv-ch-2' },
+            { id: 'ch3', title: 'THE VILLAGE', note: 'LOVE · HEALING · COMMUNITY', tag: 'mv-ch-3' },
+            { id: 'archive', title: 'THE ARCHIVE', note: 'MORE MOMENTS', tag: 'mv-gallery' }
+        ];
+        let chapters = [];
+        async function loadChapters() {
+            try {
+                const d = await firebase.firestore().collection('siteConfig').doc('chapters').get();
+                chapters = (d.exists && d.data().items && d.data().items.length) ? d.data().items : DEFAULT_CHAPTERS.map(c => ({ ...c }));
+            } catch (e) { chapters = DEFAULT_CHAPTERS.map(c => ({ ...c })); showStatus('chStatus', 'Could not load: ' + e.message, 'error'); }
+            renderChapters();
+        }
+        function renderChapters() {
+            const list = document.getElementById('chList'); list.innerHTML = '';
+            chapters.forEach((c, i) => {
+                const row = document.createElement('div');
+                row.style.cssText = 'background:var(--dark-gray);border:1px solid var(--mid-gray);padding:14px;margin-bottom:10px;display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:10px;align-items:start;';
+                const title = document.createElement('textarea'); title.rows = 2; title.value = c.title; title.placeholder = 'Title (Enter = new line)';
+                title.addEventListener('input', () => { c.title = title.value; });
+                const note = document.createElement('input'); note.type = 'text'; note.value = c.note || ''; note.placeholder = 'Small line under the title';
+                note.addEventListener('input', () => { c.note = note.value; });
+                const btns = document.createElement('div'); btns.style.cssText = 'display:flex;gap:6px;';
+                [['↑', () => move(i, -1)], ['↓', () => move(i, 1)], ['✕', () => removeChapter(i)]].forEach(([l, fn]) => {
+                    const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = fn;
+                    b.style.cssText = 'background:transparent;border:1px solid var(--mid-gray);color:var(--white);padding:8px 12px;cursor:pointer;'; btns.appendChild(b);
+                });
+                const tagLine = document.createElement('small'); tagLine.style.cssText = 'grid-column:1/-1;color:#777;font-size:.65rem;letter-spacing:.1rem;';
+                tagLine.textContent = 'Cloudinary tag: ' + c.tag;
+                row.append(title, note, btns, tagLine); list.appendChild(row);
+            });
+            const sel = document.getElementById('chSelect'); const cur = sel.value; sel.innerHTML = '';
+            chapters.forEach(c => { const o = document.createElement('option'); o.value = c.tag; o.textContent = c.title.replace(/\n/g, ' '); sel.appendChild(o); });
+            if (cur) sel.value = cur;
+            loadChapterMedia();
+        }
+        function move(i, d) { const j = i + d; if (j < 0 || j >= chapters.length) return; [chapters[i], chapters[j]] = [chapters[j], chapters[i]]; renderChapters(); }
+        function removeChapter(i) {
+            if (!confirm('Remove this title card from the home page? Its photos and videos stay in Cloudinary.')) return;
+            chapters.splice(i, 1); renderChapters();
+        }
+        document.getElementById('chAdd').addEventListener('click', () => {
+            chapters.push({ id: 'c' + Date.now(), title: 'NEW CHAPTER', note: '', tag: 'mv-ch-' + Date.now().toString(36) }); renderChapters();
+        });
+        document.getElementById('chSave').addEventListener('click', async () => {
+            try {
+                await firebase.firestore().collection('siteConfig').doc('chapters').set({ items: chapters, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                showStatus('chStatus', '✓ Saved. The home page shows it right away.', 'success');
+            } catch (e) { showStatus('chStatus', 'Error: ' + e.message, 'error'); }
+        });
+        document.getElementById('chSelect').addEventListener('change', loadChapterMedia);
+        async function loadChapterMedia() {
+            const box = document.getElementById('chMedia'); const tag = document.getElementById('chSelect').value;
+            box.innerHTML = ''; if (!tag) return;
+            try {
+                const hiddenSnap = await firebase.firestore().collection('hiddenMedia').get();
+                const hidden = new Set(); hiddenSnap.forEach(d => hidden.add(d.id));
+                for (const type of ['image', 'video']) {
+                    let res = []; try { const r = await fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${type}/list/${tag}.json?_=${Date.now()}`); if (r.ok) res = (await r.json()).resources || []; } catch (e) {}
+                    res.forEach(r => {
+                        const isHidden = hidden.has(hiddenDocId(r.public_id));
+                        const cell = document.createElement('div'); cell.style.cssText = 'background:#000;border:1px solid var(--mid-gray);position:relative;' + (isHidden ? 'opacity:.4;' : '');
+                        const src = `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${type}/upload/c_fill,w_260,h_320,so_0/${r.public_id}.jpg`;
+                        const im = document.createElement('img'); im.src = src; im.alt = ''; im.style.cssText = 'width:100%;aspect-ratio:4/5;object-fit:cover;display:block;';
+                        const b = document.createElement('button'); b.type = 'button'; b.textContent = (type === 'video' ? '▶ ' : '') + (isHidden ? 'RESTORE' : 'HIDE');
+                        b.style.cssText = 'width:100%;background:transparent;border:0;border-top:1px solid var(--mid-gray);color:var(--white);padding:8px;cursor:pointer;font-size:.65rem;letter-spacing:.15rem;';
+                        b.onclick = async () => {
+                            try {
+                                const ref = firebase.firestore().collection('hiddenMedia').doc(hiddenDocId(r.public_id));
+                                if (isHidden) await ref.delete(); else await ref.set({ publicId: r.public_id, tag, type, hiddenAt: firebase.firestore.FieldValue.serverTimestamp() });
+                                loadChapterMedia();
+                            } catch (e) { showStatus('chStatus', 'Error: ' + e.message, 'error'); }
+                        };
+                        cell.append(im, b); box.appendChild(cell);
+                    });
+                }
+                if (!box.children.length) box.innerHTML = '<p style="color:var(--light-gray);font-size:.8rem;grid-column:1/-1;">Nothing uploaded to this chapter yet.</p>';
+            } catch (e) { box.innerHTML = '<p style="color:#fca5a5;">' + e.message + '</p>'; }
+        }
+        document.getElementById('chUploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const files = [...document.getElementById('chFiles').files]; const tag = document.getElementById('chSelect').value;
+            const btn = document.getElementById('chUploadBtn');
+            if (!files.length || !tag) { showStatus('chStatus', 'Choose a chapter and at least one file', 'error'); return; }
+            btn.disabled = true; let done = 0;
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    btn.textContent = `UPLOADING ${i + 1} OF ${files.length}...`;
+                    const fd = new FormData(); fd.append('file', files[i]); fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                    fd.append('tags', tag); fd.append('public_id', `${tag}-${Date.now()}-${i}`);
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: 'POST', body: fd });
+                    const data = await res.json(); if (!res.ok) throw new Error(data.error?.message || 'Upload failed'); done++;
+                }
+                showStatus('chStatus', `✓ ${done} file${done > 1 ? 's' : ''} added to the chapter`, 'success');
+                document.getElementById('chUploadForm').reset(); setTimeout(loadChapterMedia, 1500);
+            } catch (err) { showStatus('chStatus', `Error after ${done}: ${err.message}`, 'error'); }
+            btn.disabled = false; btn.textContent = 'UPLOAD TO THIS CHAPTER';
+        });
+
         function showStatus(elementId, message, type) {
             const el = document.getElementById(elementId);
             el.textContent = message;
