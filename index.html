@@ -15,11 +15,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
 
     <!-- Global Styles -->
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="main.css?v=20261230">
 
     <!-- Page Styles -->
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="booklet.css">
+    <link rel="stylesheet" href="index.css?v=20261230">
+    <link rel="stylesheet" href="booklet.css?v=20261230">
 </head>
 <body>
     <!-- Navigation -->
@@ -127,7 +127,7 @@
         </div>
     </div>
 
-    <script src="firebase-config.js"></script>
+    <script src="firebase-config.js?v=20261230"></script>
     <script>
     /* =====================================================
        SETTINGS - edit these, nothing else needs touching
@@ -220,7 +220,7 @@
     let BOOKLET = null;   // page name -> <section> from booklet.html
     async function loadBooklet() {
         try {
-            const r = await fetch('booklet.html', { cache: 'no-cache' });
+            const r = await fetch('booklet.html?v=20261230', { cache: 'no-cache' });
             if (!r.ok) throw new Error(r.status);
             const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
             BOOKLET = {}; doc.querySelectorAll('section[data-page]').forEach(sec => { BOOKLET[sec.dataset.page] = sec; });
@@ -355,8 +355,69 @@
                 introPoster.style.backgroundImage = `url("https://res.cloudinary.com/${CLOUD}/video/upload/c_fill,g_auto,w_1920,h_1080,q_auto,f_auto,so_0/${v.public_id}.jpg"), url("photos/p1.jpg")`;
             }
         } catch (e) { /* use fallback */ }
+        vid.crossOrigin = 'anonymous';                    // lets us look at the frames to find black bars
         vid.src = src; vid.load(); videoReady = true;
     })();
+
+    /* ---------- Intro video: ignore black bars that are part of the video file ----------
+       Some videos have black bars recorded into them (a wide picture inside a tall video).
+       We look at a few frames, find where the real picture is, and size the video so that
+       picture fills computers and tablets. On phones (tall screens) the whole picture stays visible.
+       A video without bars is left exactly as it is. */
+    let barScan = null, introCrop = null, barTries = 0, corsRetried = false;
+    function scanFrame() {
+        const vw = vid.videoWidth, vh = vid.videoHeight;
+        if (!vw || !vh) return;
+        const w = 180, h = Math.max(8, Math.round(w * vh / vw));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        let d;
+        try { g.drawImage(vid, 0, 0, w, h); d = g.getImageData(0, 0, w, h).data; } catch (e) { return; }
+        const lit = i => Math.max(d[i], d[i + 1], d[i + 2]) > 30;
+        const rows = [], cols = new Array(w).fill(0);
+        for (let y = 0; y < h; y++) { let n = 0; for (let x = 0; x < w; x++) if (lit((y * w + x) * 4)) { n++; cols[x]++; } rows.push(n > w * 0.03); }
+        const t = rows.indexOf(true), b = rows.lastIndexOf(true) + 1;
+        const l = cols.findIndex(n => n > h * 0.03), r = w - [...cols].reverse().findIndex(n => n > h * 0.03);
+        if (t < 0 || l < 0) return;                       // an all-dark frame tells us nothing
+        const f = { t: (t + 0.6) / h, b: (b - 0.6) / h, l: (l + 0.6) / w, r: (r - 0.6) / w };   // step just inside the edge so no black sliver shows
+        barScan = barScan ? { t: Math.min(barScan.t, f.t), b: Math.max(barScan.b, f.b), l: Math.min(barScan.l, f.l), r: Math.max(barScan.r, f.r) } : f;
+        const s = barScan;
+        const bars = { t: s.t, b: s.b, l: s.l, r: s.r };
+        if (s.t + (1 - s.b) < 0.08) { bars.t = 0; bars.b = 1; }  // tiny or no bars top/bottom: leave as is
+        if (s.l + (1 - s.r) < 0.08) { bars.l = 0; bars.r = 1; }
+        introCrop = (bars.t > 0 || bars.l > 0) && (bars.b - bars.t) > 0.2 && (bars.r - bars.l) > 0.2 ? bars : null;
+        layoutIntro();
+    }
+    function layoutIntro() {
+        const vw = vid.videoWidth, vh = vid.videoHeight;
+        if (!introCrop || !vw) { ['left', 'top', 'width', 'height', 'right', 'bottom', 'objectFit', 'maxWidth', 'maxHeight'].forEach(k => vid.style[k] = ''); return; }
+        const W = innerWidth, H = innerHeight, k = introCrop;
+        const cw = vw * (k.r - k.l), ch = vh * (k.b - k.t);
+        const s = W >= H ? Math.max(W / cw, H / ch) : Math.min(W / cw, H / ch);   // wide screens: fill; tall screens: show it all
+        const dw = vw * s, dh = vh * s;
+        Object.assign(vid.style, {
+            width: dw + 'px', height: dh + 'px', right: 'auto', bottom: 'auto', objectFit: 'fill', maxWidth: 'none', maxHeight: 'none',
+            left: (W / 2 - (k.l + k.r) / 2 * dw) + 'px', top: (H / 2 - (k.t + k.b) / 2 * dh) + 'px'
+        });
+    }
+    addEventListener('resize', layoutIntro);
+    // before she clicks: peek at three moments of the video, then rewind
+    vid.addEventListener('loadeddata', async () => {
+        const dur = vid.duration;
+        if (entered || !isFinite(dur) || dur <= 0) return scanFrame();
+        for (const at of [0.2, 0.45, 0.7]) {
+            if (entered) break;
+            const ok = await new Promise(res => { const tm = setTimeout(() => res(false), 2000); vid.addEventListener('seeked', () => { clearTimeout(tm); res(true); }, { once: true }); vid.currentTime = dur * at; });
+            if (!ok || entered) break;
+            scanFrame();
+        }
+        if (!entered) vid.currentTime = 0;
+    }, { once: true });
+    // while it plays: keep checking a few more frames (phones may not allow peeking early)
+    vid.addEventListener('timeupdate', () => {
+        if (barTries >= 6 || vid.currentTime < barTries * 1.5 + 0.3) return;
+        barTries++; scanFrame();
+    });
 
     enterBtn.addEventListener('click', () => {
         if (entered) return; entered = true;
@@ -365,12 +426,20 @@
         introPoster.style.display = 'none';
         vcont.classList.add('playing');
         vid.muted = false;                                // she clicked, so sound is allowed
+        if (vid.currentTime > 0) vid.currentTime = 0;     // start from the beginning
         const p = vid.play();
         if (p && p.catch) p.catch(() => showPhotoReveal());
         setTimeout(() => { if (vid.paused || vid.currentTime === 0) showPhotoReveal(); }, 6000);  // never get stuck
     });
     vid.addEventListener('ended', showPhotoReveal);
-    vid.addEventListener('error', () => { if (entered) showPhotoReveal(); });
+    vid.addEventListener('error', () => {
+        if (vid.crossOrigin && !corsRetried && vid.src) {   // if the video host refuses frame peeking, just play it normally
+            corsRetried = true; const s = vid.src; vid.removeAttribute('crossorigin'); vid.src = s; vid.load();
+            if (entered) vid.play().catch(() => showPhotoReveal());
+            return;
+        }
+        if (entered) showPhotoReveal();
+    });
     $('skipBtn').addEventListener('click', showPhotoReveal);
     document.addEventListener('keydown', e => {
         if (introDone) return;
@@ -465,6 +534,6 @@
         }
     });
     </script>
-    <script src="main.js" defer></script>
+    <script src="main.js?v=20261230" defer></script>
 </body>
 </html>
