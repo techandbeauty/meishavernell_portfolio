@@ -192,8 +192,8 @@ body.theme-village {
     align-items: center;
     gap: 9px;
     font-family: var(--sans);
-    font-size: 0.65rem;
-    letter-spacing: 0.28rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14rem;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 14px;
@@ -351,7 +351,7 @@ body.theme-village {
     color: var(--black);
     border: none;
     font-family: var(--sans);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
@@ -370,7 +370,7 @@ body.theme-village {
 }
 
 .portal-note {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--mid-gray);
     margin-top: 16px;
 }
@@ -396,7 +396,7 @@ body.theme-village {
     align-items: center;
     text-align: center;
     color: var(--mid-gray);
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08rem;
     text-transform: uppercase;
     margin: 20px 0;
@@ -422,7 +422,7 @@ body.theme-village {
 }
 
 .portal-links-row a {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     text-decoration: underline;
 }
@@ -436,7 +436,7 @@ body.theme-village {
     background: rgba(200, 60, 60, 0.15);
     border: 1px solid rgba(200, 60, 60, 0.4);
     color: #e08787;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     padding: 10px 14px;
     border-radius: 3px;
     margin-bottom: 14px;
@@ -489,7 +489,7 @@ body.theme-village {
 }
 
 .portal-sidebar-sub {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     letter-spacing: 0.12rem;
     text-transform: uppercase;
     color: var(--gold);
@@ -503,7 +503,7 @@ body.theme-village {
 }
 
 .portal-nav-group-label {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     letter-spacing: 0.12rem;
     text-transform: uppercase;
     color: var(--mid-gray);
@@ -522,7 +522,7 @@ body.theme-village {
     color: var(--light-gray);
     padding: 10px 12px;
     font-family: var(--sans);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     letter-spacing: 0.02rem;
     cursor: pointer;
     border-radius: 0 3px 3px 0;
@@ -546,7 +546,7 @@ body.theme-village {
     border: 1px solid var(--mid-gray);
     color: var(--light-gray);
     padding: 10px 18px;
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
     cursor: pointer;
@@ -620,7 +620,7 @@ body.theme-village {
     border: 1px solid var(--dark-gray);
     color: var(--light-gray);
     padding: 6px 14px;
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08rem;
     text-transform: uppercase;
     cursor: pointer;
@@ -660,7 +660,7 @@ body.theme-village {
     transform: translate(-50%, -50%);
     font-family: var(--sans);
     font-size: clamp(3rem, 12vw, 6rem);
-    letter-spacing: 0.15rem;
+    letter-spacing: 0.14rem;
     color: var(--dark-gray);
     opacity: 0.5;
     white-space: nowrap;
@@ -674,8 +674,8 @@ body.theme-village {
 }
 
 .portal-coming-soon-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.15rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14rem;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 10px;
@@ -692,7 +692,7 @@ body.theme-village {
 }
 
 .portal-coming-soon-sub {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     max-width: 380px;
     margin: 0 auto;
@@ -722,7 +722,7 @@ body.theme-village {
 }
 
 .portal-calendar-card-header p {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
 }
 
@@ -755,7 +755,7 @@ body.theme-village {
 }
 
 .practice-subject {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
     color: var(--gold);
@@ -809,7 +809,7 @@ body.theme-village {
     margin-top: 14px;
     padding-top: 14px;
     border-top: 1px solid var(--dark-gray);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     line-height: 1.6;
 }
@@ -869,7 +869,7 @@ body.theme-village {
     position: absolute;
     top: 10px;
     left: 14px;
-    font-size: 0.55rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08rem;
     text-transform: uppercase;
     color: var(--mid-gray);
@@ -893,7 +893,7 @@ body.theme-village {
 }
 
 .note-subject {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
     color: var(--gold);
@@ -910,7 +910,7 @@ body.theme-village {
 .note-file-link {
     display: inline-block;
     margin-top: 14px;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.05rem;
     text-transform: uppercase;
     color: var(--gold);
@@ -949,21 +949,21 @@ body.theme-village {
 }
 
 .session-datetime {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--gold);
     letter-spacing: 0.05rem;
     margin-bottom: 8px;
 }
 
 .session-desc {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     line-height: 1.6;
     max-width: 460px;
 }
 
 .session-spots {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     color: var(--mid-gray);
     margin-top: 8px;
     letter-spacing: 0.05rem;
@@ -975,7 +975,7 @@ body.theme-village {
     color: var(--black);
     border: none;
     padding: 12px 22px;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.08rem;
     text-transform: uppercase;
@@ -1139,7 +1139,7 @@ body.theme-village {
 
 .portal-settings-field label {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08rem;
     text-transform: uppercase;
     color: var(--gold);
@@ -1155,7 +1155,7 @@ body.theme-village {
 }
 
 .portal-settings-toggles-label {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     margin-bottom: 14px;
 }

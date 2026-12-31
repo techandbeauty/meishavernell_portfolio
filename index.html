@@ -7,7 +7,7 @@
     <link rel="icon" href="brand/mv-logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
@@ -15,11 +15,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
 
     <!-- Global Styles -->
-    <link rel="stylesheet" href="main.css?v=20261230">
+    <link rel="stylesheet" href="main.css?v=20261231">
 
     <!-- Page Styles -->
-    <link rel="stylesheet" href="index.css?v=20261230">
-    <link rel="stylesheet" href="booklet.css?v=20261230">
+    <link rel="stylesheet" href="index.css?v=20261231">
+    <link rel="stylesheet" href="booklet.css?v=20261231">
 </head>
 <body>
     <!-- Navigation -->
@@ -65,13 +65,7 @@
       <div class="h-stage" id="stage">
         <div class="h-track" id="track">
 
-            <section class="panel hero-p" id="heroPanel">
-                <div class="slides" id="slides"></div>
-                <h2 class="hero-name"><img src="brand/meisha-logo-gold.png" alt="MeishaVernell"></h2>
-                <p class="hero-line">Grateful for the journey. <em>Building what comes next.</em></p>
-                <span class="scroll-cue">SCROLL</span>
-            </section>
-
+            <!-- The home page opens straight on the Vision cover (booklet page 01) after the intro -->
             <!-- Chapters (title card + photos) are built here by script from the CHAPTERS list in the settings -->
             <span id="galleryAnchor" style="display:none"></span>
 
@@ -127,7 +121,7 @@
         </div>
     </div>
 
-    <script src="firebase-config.js?v=20261230"></script>
+    <script src="firebase-config.js?v=20261231"></script>
     <script>
     /* =====================================================
        SETTINGS - edit these, nothing else needs touching
@@ -137,7 +131,6 @@
     const INTRO_TAG = 'mv-intro';       // tag ONE video with this -> it becomes the intro
     // Used if the Cloudinary tags are empty/unreachable:
     const INTRO_FALLBACK = 'https://res.cloudinary.com/dpsvb4jqh/video/upload/q_auto/v1749570275/copy_55A8D8B1-9892-44DE-9D6B-93C9A90535BD_sww67g.mp4';
-    const LOCAL_PHOTOS = ['photos/p1.jpg','photos/p4.jpg','photos/p5.jpg','photos/p2.jpg','photos/p6.jpg'];
     const MAX_CLOUD_PHOTOS = 200;   /* show everything you tag, up to Cloudinary's 100-per-tag list limit */
     /* CHAPTERS = the sideways gallery. You manage these in admin-dashboard.html > Home Chapters (this list is only the starting version). Each chapter is a black title card followed by its photos.
        title/note: the words on the card.  photos: local pictures (slot = a Cloudinary public id that replaces it).
@@ -156,16 +149,17 @@
          like mv-p08-1 (page 08, photo 1): tag a Cloudinary photo with it to swap that photo.
        mv-gallery is NOT used here any more: it feeds the LookBook. */
     const SECTIONS = [
-        { id: 'vision', title: 'THE VISION',          note: '2027',               pages: ['01-cover', '02-hello-2027', '03-goals'],                                       spots: [1] },
-        { id: 'road',   title: 'THE ROAD TO 2027',    note: 'THE WORK',           pages: ['04-draft-dissertation', '05-road-to-2027', '06-goodbye-2026'],                 spots: [] },
-        { id: 'class',  title: 'BACK TO CLASS',       note: 'SCHOLARSHIP',        pages: ['07-back-to-class', '08-my-degrees'],                                           spots: [2, 3] },
-        { id: 'places', title: 'WHERE WE WILL GO',    note: 'ADVENTURE · HOME',   pages: ['09-bags-packed', '10-places-we-will-go', '11-things-we-will-do', '12-our-new-home'], spots: [] },
-        { id: 'year',   title: 'THE YEAR AHEAD',      note: 'MOTHER · ENGINEER',  pages: ['13-year-at-a-glance', '14-mother-and-engineer'],                               spots: [4, 5] },
-        { id: 'dear',   title: 'DEAR 2026',           note: 'GRATITUDE',          pages: ['15-dear-2026', '16-you-were-good-to-me'],                                       spots: [] },
+        // Order on the home page. Each section = a black title card, its booklet pages, then your photo spots (mv-home-N).
+        { id: 'vision', title: 'THE VISION',          note: '2027', card: false, pages: ['01-cover'],                                                                     spots: [] },
+        { id: 'dear',   title: 'DEAR 2026',           note: 'GRATITUDE',          pages: ['06-goodbye-2026', '15-dear-2026', '16-you-were-good-to-me'],                    spots: [1] },
+        { id: 'road',   title: 'A NEW SEASON',        note: 'HELLO 2027',         pages: ['04-letter-from-the-engineer', '04b-letter-continued', '02-hello-2027', '03-goals'], spots: [] },
+        { id: 'class',  title: 'GOD CAN<br>AND GOD WILL', note: '',        pages: ['07-back-to-class', '08-my-degrees'],                                           spots: [2, 3] },
+        { id: 'places', title: 'MAY THE KIND HEARTS<br>FINALLY WIN IN 2027', note: '',   pages: ['09-bags-packed', '10-places-we-will-go', '11-things-we-will-do', '12-our-new-home'], spots: [] },
+        { id: 'year',   title: 'THE YEAR AHEAD',      note: 'MOTHER · ENGINEER',  pages: ['14-mother-and-engineer'],                                                      spots: [4, 5] },
         { id: 'heart',  title: 'THE NEXT CHAPTER',    note: 'WHAT COMES NEXT',    pages: ['17-my-heart', '18-hair-journey', '19-thirty-nine'],                            spots: [6, 7], nextChapter: true }
     ];
     const SPOT_TAG = n => `mv-home-${n}`;
-    let CHAPTERS = SECTIONS.map(sec => ({ id: sec.id, title: sec.title, note: sec.note, spots: sec.spots, nextChapter: sec.nextChapter, pages: sec.pages }));
+    let CHAPTERS = SECTIONS.map(sec => ({ id: sec.id, title: sec.title, note: sec.note, card: sec.card, spots: sec.spots, nextChapter: sec.nextChapter, pages: sec.pages }));
     const CHAPTER_QUOTES = {};   // no quote panels between booklet sections
     /* ===================================================== */
 
@@ -178,31 +172,6 @@
         if (!r.ok) throw new Error('list ' + r.status);
         return (await r.json()).resources || [];
     }
-
-    /* ---------- Hero slideshow ---------- */
-    let heroPhotos = LOCAL_PHOTOS.slice();
-    let slideTimer, slideIdx = 0;
-    function buildSlides() {
-        const box = $('slides'); box.innerHTML = '';
-        heroPhotos.forEach((u, i) => {
-            const d = document.createElement('div');
-            d.className = 'slide' + (i === 0 ? ' on' : '');
-            d.style.backgroundImage = `url("${u}")`;
-            box.appendChild(d);
-        });
-        slideIdx = 0; clearInterval(slideTimer);
-    }
-    function startSlides() {
-        const box = $('slides');
-        clearInterval(slideTimer);
-        slideTimer = setInterval(() => {
-            const s = box.children; if (s.length < 2) return;
-            s[slideIdx].classList.remove('on');
-            slideIdx = (slideIdx + 1) % s.length;
-            s[slideIdx].classList.add('on');
-        }, 6000);
-    }
-    buildSlides();
 
     /* ---------- Chapters: title card + photos ---------- */
     const chapterEnds = [];
@@ -220,7 +189,7 @@
     let BOOKLET = null;   // page name -> <section> from booklet.html
     async function loadBooklet() {
         try {
-            const r = await fetch('booklet.html?v=20261230', { cache: 'no-cache' });
+            const r = await fetch('booklet.html?v=20261231', { cache: 'no-cache' });
             if (!r.ok) throw new Error(r.status);
             const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
             BOOKLET = {}; doc.querySelectorAll('section[data-page]').forEach(sec => { BOOKLET[sec.dataset.page] = sec; });
@@ -228,7 +197,7 @@
     }
     function bookletPanel(name, before) {
         const page = BOOKLET && BOOKLET[name];
-        if (!page) { photoPanel({ src: `photos/vision/${name}.jpg` }, before); return; }
+        if (!page) { if (!BOOKLET) photoPanel({ src: `photos/vision/${name}.jpg` }, before); return; }
         const el = document.createElement('section');
         el.className = 'panel bk reveal'; el.dataset.page = name;
         if (name === '20-next-chapter') el.id = 'nextChapter';
@@ -236,13 +205,26 @@
         const stage = document.createElement('div'); stage.className = 'bk-stage';
         stage.appendChild(document.importNode(page, true));
         frame.appendChild(stage); el.appendChild(frame);
+        stage.querySelectorAll('[style*="font-size"]').forEach(phoneFont);
         stage.querySelectorAll('img').forEach(im => { im.addEventListener('load', measure); if (im.alt === undefined || !im.hasAttribute('alt')) im.alt = ''; });
         before.parentNode.insertBefore(el, before); watch(el);
     }
     /* scale the 1600 x 900 pages: computer = whole page on screen; phone = big enough to read, swipe sideways inside the page */
     function fitBooklet() {
-        const s = mqDesktop.matches ? Math.min(innerHeight / 900, innerWidth / 1600) : Math.max(innerWidth / 1600, Math.min(0.62, innerHeight * 0.58 / 900));
+        // computer: whole page on screen. tablet: whole page across the width. phone: page re-stacks to fit the screen (see .bk-mobile in booklet.css)
+        const phone = !mqDesktop.matches && innerWidth < 700;
+        const s = mqDesktop.matches ? Math.min(innerHeight / 900, innerWidth / 1600) : phone ? innerWidth / 780 : innerWidth / 1600;
         document.documentElement.style.setProperty('--bk-s', s.toFixed(4));
+        if (document.documentElement.classList.contains('bk-mobile') !== phone) {
+            document.documentElement.classList.toggle('bk-mobile', phone);
+            document.querySelectorAll('.bk-stage [style*="font-size"]').forEach(phoneFont);
+        }
+    }
+    // on phones, very large headings are shrunk so they fit the narrow screen (body text keeps its size)
+    function phoneFont(el) {
+        if (!el.dataset.fs) { const m = /font-size:\s*(\d+)px/.exec(el.getAttribute('style') || ''); if (!m) return; el.dataset.fs = m[1]; }
+        const n = +el.dataset.fs, small = n <= 44 ? n : Math.round(44 + (n - 44) * 0.5);
+        el.style.fontSize = (document.documentElement.classList.contains('bk-mobile') ? small : n) + 'px';
     }
     fitBooklet(); addEventListener('resize', fitBooklet);
     /* photos tagged in Cloudinary replace the booklet photo with the same tag (newest wins) */
@@ -250,27 +232,50 @@
         const hidden = await hiddenSet();
         const els = [...document.querySelectorAll('#track [data-tag]')];
         await Promise.all([...new Set(els.map(e => e.dataset.tag))].map(async tag => {
-            let list = []; try { list = await cloudList('image', tag); } catch (e) { return; }      // nothing tagged: keep the booklet photo
-            const pick = list.filter(r => !hidden.has(r.public_id.replace(/\//g, '_'))).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
-            if (!pick) return;
+            const found = [];
+            for (const type of ['image', 'video']) {
+                try { (await cloudList(type, tag)).forEach(r => found.push({ ...r, type })); } catch (e) { /* nothing with this tag */ }
+            }
+            const pick = found.filter(r => !hidden.has(r.public_id.replace(/\//g, '_'))).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
+            if (!pick) return;                                   // nothing tagged: keep the booklet photo
+            const mine = els.filter(e => e.dataset.tag === tag);
+            if (pick.type === 'video') {                         // a tagged video plays in the photo's place (muted, looping)
+                const src = `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,c_limit,w_1600/${pick.public_id}.mp4`;
+                const poster = `https://res.cloudinary.com/${CLOUD}/video/upload/c_limit,w_1600,q_auto,f_auto,so_0/${pick.public_id}.jpg`;
+                mine.forEach(e => {
+                    const v = document.createElement('video');
+                    v.className = e.className; v.setAttribute('style', e.getAttribute('style') || ''); v.dataset.tag = tag;
+                    if (e.tagName !== 'IMG') { v.classList.add('a'); v.style.backgroundImage = 'none'; }
+                    v.style.objectFit = 'cover'; if (e.dataset.swapPos) v.style.objectPosition = e.dataset.swapPos;
+                    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; v.poster = poster; v.src = src;
+                    e.replaceWith(v); playWhenSeen(v);
+                });
+                return;
+            }
             const url = `https://res.cloudinary.com/${CLOUD}/image/upload/c_limit,w_1800,q_auto,f_auto/v${pick.version || 1}/${pick.public_id}.${pick.format}`;
             const test = new Image();
-            test.onload = () => els.filter(e => e.dataset.tag === tag).forEach(e => {
-                if (e.tagName === 'IMG') e.src = url;
+            test.onload = () => mine.forEach(e => {
+                if (e.tagName === 'IMG') { e.src = url; if (e.dataset.swapPos) e.style.objectPosition = e.dataset.swapPos; }
                 else e.style.backgroundImage = `url("${url}")`;
+                const link = e.closest('a'); if (link) link.href = url;
             });
             test.src = url;
         }));
     }
+    // booklet videos only play while they are on screen
+    const seenObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause(); }), { threshold: 0.25 }) : null;
+    function playWhenSeen(v) { if (seenObs) seenObs.observe(v); else v.play().catch(() => {}); }
     function buildChapters() {
         const anchor = $('galleryAnchor');
         CHAPTERS.forEach(ch => {
-            const card = document.createElement('section');
-            card.className = 'panel title-card reveal';
-            card.innerHTML = '<img class="tc-star l" src="brand/mv-logo.png" alt=""><div class="tc-text"><h2></h2><p></p></div><img class="tc-star r" src="brand/mv-logo.png" alt="">';
-            card.querySelector('h2').textContent = String(ch.title || '').replace(/<br\s*\/?>/gi, '\n');
-            card.querySelector('p').textContent = ch.note || '';
-            anchor.parentNode.insertBefore(card, anchor); watch(card);
+            if (ch.card !== false) {   // card: false = no black title card for this section
+                const card = document.createElement('section');
+                card.className = 'panel title-card reveal';
+                card.innerHTML = '<img class="tc-star l" src="brand/mv-logo.png" alt=""><div class="tc-text"><h2></h2><p></p></div><img class="tc-star r" src="brand/mv-logo.png" alt="">';
+                card.querySelector('h2').textContent = String(ch.title || '').replace(/<br\s*\/?>/gi, '\n');
+                card.querySelector('p').textContent = ch.note || '';
+                anchor.parentNode.insertBefore(card, anchor); watch(card);
+            }
             ch.pages.forEach(n => bookletPanel(n, anchor));
             const end = document.createElement('span'); end.style.display = 'none';
             anchor.parentNode.insertBefore(end, anchor); chapterEnds.push(end);
@@ -340,7 +345,6 @@
         $('nav').classList.remove('hidden');
         document.body.classList.remove('intro-lock');
         measure();
-        setTimeout(startSlides, 3000);
         setTimeout(() => { intro.style.display = 'none'; vid.pause(); vid.removeAttribute('src'); vid.load(); }, 1200);
     }
 
@@ -534,6 +538,6 @@
         }
     });
     </script>
-    <script src="main.js?v=20261230" defer></script>
+    <script src="main.js?v=20261231" defer></script>
 </body>
 </html>

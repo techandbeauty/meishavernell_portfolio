@@ -1,7 +1,7 @@
 /* Studio: tour-style grid. Keyboard = app, controller = game. Always the same. */
 .studio { min-height: 100vh; padding: 140px 6vw 90px; max-width: 1200px; margin: 0 auto; }
 .st-filter { display: flex; justify-content: center; gap: 34px; margin-bottom: 64px; }
-.st-filter button { background: none; border: 0; cursor: pointer; color: #888; font-family: var(--mono); font-size: .65rem; letter-spacing: .24rem; padding: 6px 0; border-bottom: 1px solid transparent; }
+.st-filter button { background: none; border: 0; cursor: pointer; color: #b0b0b0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14rem; padding: 6px 0; border-bottom: 1px solid transparent; }
 .st-filter button.on, .st-filter button:hover { color: #fff; border-color: var(--gold, #c9a962); }
 .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 80px 30px; }
 .st-tile { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fff; font-family: var(--mono); text-transform: uppercase; padding: 0; }
@@ -10,16 +10,16 @@
 .st-icon svg { width: 100%; height: auto; display: block; }
 .st-tile:hover .st-icon, .st-tile:focus-visible .st-icon { color: var(--gold, #c9a962); transform: translateY(-4px); }
 .st-name { font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; }
-.st-stat { font-size: .62rem; letter-spacing: .2rem; color: #aaa; }
-.st-view { font-size: .62rem; letter-spacing: .2rem; color: #555; transition: color .3s; }
+.st-stat { font-size: 0.8rem; letter-spacing: 0.14rem; color: #aaa; }
+.st-view { font-size: 0.8rem; letter-spacing: 0.14rem; color: #555; transition: color .3s; }
 .st-tile:hover .st-view { color: #fff; }
 .st-tile.ghost { cursor: default; opacity: .35; }
 .st-tile.ghost:hover .st-icon { transform: none; color: #7a7a7a; }
-.st-note { text-align: center; margin-top: 80px; color: #666; font-family: var(--mono); font-size: .6rem; letter-spacing: .2rem; text-transform: uppercase; }
+.st-note { text-align: center; margin-top: 80px; color: #b0b0b0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14rem; text-transform: uppercase; }
 
-@media (max-width: 700px) { .studio { padding: 110px 20px 70px; } .st-grid { grid-template-columns: repeat(2, 1fr); gap: 54px 14px; } .st-icon { width: 110px; } .st-name { font-size: .78rem; } }
+@media (max-width: 700px) { .studio { padding: 110px 20px 70px; } .st-grid { grid-template-columns: repeat(2, 1fr); gap: 54px 14px; } .st-icon { width: 110px; } .st-name { font-size: 0.8rem; } }
 
-.st-btn { display: inline-block; background: var(--gold, #c9a962); color: #000; text-decoration: none; font-family: var(--mono); font-size: .65rem; letter-spacing: .2rem; padding: 14px 22px; align-self: flex-start; }
+.st-btn { display: inline-block; background: var(--gold, #c9a962); color: #000; text-decoration: none; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14rem; padding: 14px 22px; align-self: flex-start; }
 .st-peek { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease; background: #000; }
 .st-peek.on { opacity: 1; }
 .st-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
@@ -31,7 +31,7 @@ body.peeking .st-tile:hover .st-name { text-shadow: 0 2px 18px rgba(0,0,0,.8); }
 /* the sheet that slides up from the bottom (like beyonce.com/tour) */
 .sheet { position: fixed; inset: 0; z-index: 2000; background: #000; transform: translateY(100%); transition: transform .55s cubic-bezier(.2,.7,.2,1); visibility: hidden; display: flex; flex-direction: column; }
 .sheet.open { transform: none; visibility: visible; }
-.sheet-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 34px; align-items: center; padding: 20px 24px; font-family: var(--mono); font-size: .72rem; letter-spacing: .16rem; text-transform: uppercase; color: #fff; background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent); }
+.sheet-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 34px; align-items: center; padding: 20px 24px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14rem; text-transform: uppercase; color: #fff; background: linear-gradient(to bottom, rgba(0,0,0,.85), transparent); }
 .sheet-bar #shClose { margin-left: auto; background: none; border: 0; color: #fff; cursor: pointer; font: inherit; letter-spacing: inherit; padding: 8px 0 8px 12px; min-height: 44px; }
 .sheet-bar #shStatus, .sheet-bar #shKind { color: #aaa; }
 .sheet-scroll { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
@@ -40,9 +40,9 @@ body.peeking .st-tile:hover .st-name { text-shadow: 0 2px 18px rgba(0,0,0,.8); }
 .sh-card { width: min(60vw, 720px); display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 100px 6vw 60px; background: #000; }
 .sh-card h2 { font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.15; letter-spacing: .14em; }
 .sh-card p { color: #ccc; font-size: .8rem; line-height: 1.9; letter-spacing: .06em; max-width: 34rem; }
-.sh-card small { color: #666; font-size: .55rem; letter-spacing: .16rem; text-transform: uppercase; }
+.sh-card small { color: #b0b0b0; font-size: 0.8rem; letter-spacing: 0.14rem; text-transform: uppercase; }
 .sh-plat { display: flex; gap: 8px; flex-wrap: wrap; }
-.sh-plat span { border: 1px solid #444; color: #bbb; font-size: .55rem; letter-spacing: .18rem; padding: 5px 10px; text-transform: uppercase; }
+.sh-plat span { border: 1px solid #444; color: #bbb; font-size: 0.8rem; letter-spacing: 0.14rem; padding: 5px 10px; text-transform: uppercase; }
 .sh-media img, .sh-media video { display: block; height: 100%; width: auto; max-width: none; background: #0a0a0a; }
 body.sheet-lock { overflow: hidden; }
 @media (max-width: 900px), (hover: none) {
@@ -51,7 +51,7 @@ body.sheet-lock { overflow: hidden; }
   .sh-card { padding: 100px 22px 40px; min-height: 60vh; }
   .sh-details { min-height: 50vh; }
   .sh-media img, .sh-media video { width: 100%; height: auto; }
-  .sheet-bar { gap: 16px; font-size: .62rem; padding: 14px 18px; background: rgba(0,0,0,.92); }
+  .sheet-bar { gap: 16px; font-size: 0.8rem; padding: 14px 18px; background: rgba(0,0,0,.92); }
 }
 
 .st-icon svg .cut { stroke: #000; }
@@ -80,20 +80,20 @@ body.sheet-lock { overflow: hidden; }
 .st-tile:hover .st-logo { opacity: 1; transform: scale(1.08); }
 .st-tile.ghost .st-logo { opacity: .15; }
 .st-tag { text-transform: none; display: block; margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: .85rem; color: #bdb5a6; letter-spacing: .02em; line-height: 1.35; max-width: 17rem; margin-inline: auto; }
-.st-stat { display: block; margin-top: 12px; font-size: .6rem; letter-spacing: .24rem; text-transform: uppercase; color: #c9a96e; }
+.st-stat { display: block; margin-top: 12px; font-size: 0.8rem; letter-spacing: 0.14rem; text-transform: uppercase; color: #c9a96e; }
 .st-tile.ghost .st-stat { color: #555; }
-@media (max-width: 700px) { .st-icon { width: 70px !important; } .st-tag { font-size: .75rem; } }
-.sh-fk { display: inline-flex; align-items: center; gap: 12px; font-size: .62rem; letter-spacing: .3rem; color: #c9a96e; text-transform: uppercase; }
+@media (max-width: 700px) { .st-icon { width: 70px !important; } .st-tag { font-size: 0.8rem; } }
+.sh-fk { display: inline-flex; align-items: center; gap: 12px; font-size: 0.8rem; letter-spacing: 0.14rem; color: #c9a96e; text-transform: uppercase; }
 .sh-fk .f-mark { display: inline-block; width: 22px; height: 22px; aspect-ratio: 1; opacity: 1; }
 .sh-card .sh-tag { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #e8e0d0; letter-spacing: .02em; }
-.sh-card > small { color: #c9a96e; letter-spacing: .28rem; }
+.sh-card > small { color: #c9a96e; letter-spacing: 0.14rem; }
 
 /* tour-page proportions: the logo is the star (big), the words are small */
 .st-peek video { display: none; width: 100%; height: 100%; object-fit: cover; }
 .st-icon { width: 150px !important; margin: 0 auto 16px !important; }
-.st-name { font-size: .8rem !important; letter-spacing: .22em !important; }
-.st-tag { font-size: .72rem !important; margin-top: 6px !important; }
-.st-stat { font-size: .58rem !important; letter-spacing: .22rem !important; margin-top: 8px !important; }
+.st-name { font-size: .8rem !important; letter-spacing: 0.14em !important; }
+.st-tag { font-size: 0.8rem !important; margin-top: 6px !important; }
+.st-stat { font-size: 0.8rem !important; letter-spacing: 0.14rem !important; margin-top: 8px !important; }
 body.peeking .st-tile:not(:hover) { opacity: 0 !important; }
 body.peeking .st-filter { opacity: 0; transition: opacity .3s; }
 .st-tile { transition: opacity .35s; }

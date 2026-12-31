@@ -7,7 +7,7 @@
     --dark: #0a0a0a;
     --dark-gray: #1a1a1a;
     --mid-gray: #2a2a2a;
-    --light-gray: #888888;
+    --light-gray: #b8b8b8888;
     --white: #ffffff;
     --gold: #c9a962;
 }
@@ -180,8 +180,8 @@ body::after {
     align-items: center;
     gap: 9px;
     font-family: var(--sans);
-    font-size: 0.65rem;
-    letter-spacing: 0.28rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14rem;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 18px;
@@ -263,8 +263,8 @@ body::after {
 .hero-title {
     font-family: var(--sans);
     font-size: clamp(3rem, 8vw, 5rem);
-    font-weight: 300;
-    letter-spacing: 0.3rem;
+    font-weight: 400;
+    letter-spacing: 0.14rem;
     margin-bottom: 20px;
     color: var(--white);
 }
@@ -272,7 +272,7 @@ body::after {
 .hero-subtitle {
     font-family: var(--sans);
     font-size: 1.1rem;
-    letter-spacing: 0.3rem;
+    letter-spacing: 0.14rem;
     color: var(--gold);
     margin-bottom: 30px;
 }
@@ -354,7 +354,7 @@ body::after {
 .cta-title {
     font-family: var(--sans);
     font-size: 1.3rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.14rem;
     color: var(--white);
     margin-bottom: 15px;
 }
@@ -378,7 +378,7 @@ body::after {
 .resource-preview h4 {
     font-family: var(--sans);
     font-size: 0.9rem;
-    letter-spacing: 0.15rem;
+    letter-spacing: 0.14rem;
     color: var(--gold);
     margin-bottom: 15px;
     text-transform: uppercase;
@@ -412,7 +412,7 @@ body::after {
     border: 1px solid var(--gold);
     font-family: var(--sans);
     font-size: 1rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.14rem;
     cursor: pointer;
     transition: all 0.3s ease;
     margin-bottom: 10px;
@@ -440,7 +440,7 @@ body::after {
 }
 
 .cta-note {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     letter-spacing: 0.1rem;
 }
@@ -455,7 +455,7 @@ body::after {
 .section-title {
     font-family: var(--sans);
     font-size: 1.3rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.14rem;
     color: var(--gold);
     text-align: center;
     margin-bottom: 40px;
@@ -477,8 +477,8 @@ body::after {
     border: 1px solid var(--mid-gray);
     color: var(--light-gray);
     font-family: var(--sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.15rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14rem;
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -519,13 +519,13 @@ body::after {
 .material-title {
     font-family: var(--sans);
     font-size: 1.1rem;
-    letter-spacing: 0.15rem;
+    letter-spacing: 0.14rem;
     color: var(--white);
     margin-bottom: 10px;
 }
 
 .material-category {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.1rem;
     color: var(--gold);
     text-transform: uppercase;
@@ -621,7 +621,7 @@ body::after {
 .modal-title {
     font-family: var(--sans);
     font-size: 2rem;
-    font-weight: 300;
+    font-weight: 400;
     margin-bottom: 30px;
     color: var(--white);
 }
@@ -637,7 +637,7 @@ body::after {
 
 .form-group label {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     letter-spacing: 0.1rem;
     color: var(--gold);
     text-transform: uppercase;
@@ -680,7 +680,7 @@ body::after {
     background: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--mid-gray);
     padding: 10px 12px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--light-gray);
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease;
@@ -701,7 +701,7 @@ body::after {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05rem;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
 }
 
 .submit-btn {
@@ -712,7 +712,7 @@ body::after {
     border: 1px solid var(--gold);
     font-family: var(--sans);
     font-size: 1rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.14rem;
     cursor: pointer;
     transition: all 0.3s ease;
     margin-top: 10px;
@@ -747,7 +747,7 @@ body::after {
 .success-state h3 {
     font-family: var(--sans);
     font-size: 1.5rem;
-    letter-spacing: 0.2rem;
+    letter-spacing: 0.14rem;
     color: var(--white);
     margin-bottom: 12px;
 }
@@ -778,7 +778,7 @@ body::after {
 
     .hero-title {
         font-size: 2.5rem;
-        letter-spacing: 0.2rem;
+        letter-spacing: 0.14rem;
     }
 
     .asvab-main {
@@ -812,7 +812,7 @@ body::after {
 
     .material-filter {
         padding: 8px 15px;
-        font-size: 0.65rem;
+        font-size: 0.8rem;
     }
 
     .modal-content {
